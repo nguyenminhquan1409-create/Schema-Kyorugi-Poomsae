@@ -11290,6 +11290,13 @@
           const isSt2 = mCut[1] === 's2';
           const pId = Number(mCut[2]);
           const scMap = isSt2 ? pc.stage2CutoffScores : pc.cutoffScores;
+          if (rep.reset) {
+            delete scMap[pId];
+            saveOneCategoryToFirebase(cat, true);
+            syncUIFromActiveCategory();
+            showToast(`🔄 [${courtName}] Đã xóa điểm lượt thi Quyền để thi lại!`);
+            return;
+          }
           scMap[pId] = {
             p1Score: rep.p1 ? Number(rep.p1.finalScore) : Number(rep.finalScore),
             p1Acc: rep.p1 ? Number(rep.p1.accuracyAvg) : Number(rep.accuracyAvg),
@@ -11318,6 +11325,15 @@
           const matchId = mElim[2];
           const winMap = isSt2 ? pc.stage2Winners : cat.winners;
           const scMap = isSt2 ? pc.stage2MatchScores : pc.elimScores;
+
+          if (rep.reset) {
+            delete scMap[matchId];
+            delete winMap[matchId];
+            saveOneCategoryToFirebase(cat, true);
+            syncUIFromActiveCategory();
+            showToast(`🔄 [${courtName}] Đã xóa điểm & kết quả trận Quyền để đấu lại!`);
+            return;
+          }
 
           scMap[matchId] = {
             blueScore: Number(rep.blueScore),
