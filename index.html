@@ -869,11 +869,14 @@
       </div>
       <div class="flex items-center gap-1.5">
         <span class="text-[11px] text-slate-400 font-bold hidden sm:inline">Môn:</span>
-        <select id="publicDisciplineFilter" class="bg-slate-900 border border-slate-700 text-sky-300 text-xs font-bold rounded-lg px-2 py-1 focus:outline-none focus:border-sky-500 cursor-pointer">
-          <option value="ALL">Tất cả (ĐK &amp; Quyền)</option>
-          <option value="sparring">🥊 Đối kháng</option>
-          <option value="poomsae">🥋 Quyền Tiêu chuẩn</option>
-        </select>
+        <div class="relative inline-flex items-center">
+          <span id="publicDisciplineHoguIcon" class="hidden pointer-events-none absolute left-2 inset-y-0 items-center"><svg viewBox="0 0 64 64" aria-hidden="true" class="w-3.5 h-3.5 block" style="filter:drop-shadow(0 1px 1.5px rgba(0,0,0,0.4));"><path d="M13 6 L24 4 C24 14 40 14 40 4 L51 6 C47 14 48 22 54 27 L51 47 C47 56 38 61 32 61 C26 61 17 56 13 47 L10 27 C16 22 17 14 13 6 Z" fill="#f2f6fa" stroke="#000000" stroke-width="3.6" stroke-linejoin="round"/><path d="M10.8 27.5 C16.5 21 23 15.5 32 15.5 C41 15.5 47.5 21 53.2 27.5 L50.8 46.8 C47 55.2 38 60 32 60 C26 60 17 55.2 13.2 46.8 Z" fill="#e51c23" stroke="#000000" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 31 L43 31 M20 40 L44 40 M23 49 L41 49 M25 27 L25 51 M39 27 L39 51" fill="none" stroke="#8c0d12" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/><rect x="27" y="21" width="10" height="3.2" rx="1.2" fill="#ffffff" opacity="0.9"/><path d="M13 6 L24 4 C24 14 40 14 40 4 L51 6 C47 14 48 22 54 27 L51 47 C47 56 38 61 32 61 C26 61 17 56 13 47 L10 27 C16 22 17 14 13 6 Z" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/></svg></span>
+          <select id="publicDisciplineFilter" class="bg-slate-900 border border-slate-700 text-sky-300 text-xs font-bold rounded-lg px-2 py-1 focus:outline-none focus:border-sky-500 cursor-pointer">
+            <option value="ALL">Tất cả (ĐK &amp; Quyền)</option>
+            <option value="sparring">Đối kháng</option>
+            <option value="poomsae">🥋 Quyền Tiêu chuẩn</option>
+          </select>
+        </div>
       </div>
       <div class="relative w-full sm:w-64" id="globalAthleteSearchWrap">
         <input id="globalAthleteSearchInput" type="search" autocomplete="off"
@@ -1387,11 +1390,13 @@
       <div class="p-3.5 bg-slate-900 border-b border-slate-800 shrink-0 space-y-2.5">
         <!-- CHỌN BỘ MÔN THI ĐẤU: ĐỐI KHÁNG (GIỮ NGUYÊN) HOẶC QUYỀN TIÊU CHUẨN -->
         <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
-          <button id="btnDisciplineSparring" type="button" class="py-1.5 px-2.5 rounded-lg text-xs font-black uppercase tracking-wide transition-all cursor-pointer bg-gradient-to-r from-red-600 to-orange-600 text-white shadow">
-            🥊 ĐỐI KHÁNG
+          <button id="btnDisciplineSparring" type="button" class="py-1.5 px-2.5 rounded-lg text-xs font-black uppercase tracking-wide transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-red-600 to-orange-600 text-white shadow">
+            <svg viewBox="0 0 64 64" aria-hidden="true" class="w-4 h-4 shrink-0" style="filter:drop-shadow(0 1px 1.5px rgba(0,0,0,0.4));"><path d="M13 6 L24 4 C24 14 40 14 40 4 L51 6 C47 14 48 22 54 27 L51 47 C47 56 38 61 32 61 C26 61 17 56 13 47 L10 27 C16 22 17 14 13 6 Z" fill="#f2f6fa" stroke="#000000" stroke-width="3.6" stroke-linejoin="round"/><path d="M10.8 27.5 C16.5 21 23 15.5 32 15.5 C41 15.5 47.5 21 53.2 27.5 L50.8 46.8 C47 55.2 38 60 32 60 C26 60 17 55.2 13.2 46.8 Z" fill="#e51c23" stroke="#000000" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 31 L43 31 M20 40 L44 40 M23 49 L41 49 M25 27 L25 51 M39 27 L39 51" fill="none" stroke="#8c0d12" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/><rect x="27" y="21" width="10" height="3.2" rx="1.2" fill="#ffffff" opacity="0.9"/><path d="M13 6 L24 4 C24 14 40 14 40 4 L51 6 C47 14 48 22 54 27 L51 47 C47 56 38 61 32 61 C26 61 17 56 13 47 L10 27 C16 22 17 14 13 6 Z" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/></svg>
+            <span>ĐỐI KHÁNG</span>
           </button>
-          <button id="btnDisciplinePoomsae" type="button" class="py-1.5 px-2.5 rounded-lg text-xs font-black uppercase tracking-wide transition-all cursor-pointer bg-slate-900 text-slate-400 hover:text-white">
-            🥋 QUYỀN TIÊU CHUẨN
+          <button id="btnDisciplinePoomsae" type="button" class="py-1.5 px-2.5 rounded-lg text-xs font-black uppercase tracking-wide transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 bg-slate-900 text-slate-400 hover:text-white">
+            <span>🥋</span>
+            <span>QUYỀN TIÊU CHUẨN</span>
           </button>
         </div>
 
@@ -1744,9 +1749,6 @@
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
-          
-            
-          </button>
           <button id="openScoreboardLinksBtn" type="button" class="hidden py-1.5 px-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs items-center gap-1.5 shrink-0 shadow-md cursor-pointer">
             🔗 Kết Nối Bảng Điểm
           </button>
@@ -3119,7 +3121,7 @@
     const leftSidebar = document.getElementById('leftSidebar');
     const sizeSelect = document.getElementById('sizeSelect');
     const compTypeSelect = document.getElementById('compTypeSelect');
-    const drawBtn = document.getElementById('drawBtn');
+    let drawBtn = document.getElementById('drawBtn');
     const drawAllCategoriesBtn = document.getElementById('drawAllCategoriesBtn');
     const fillSampleBtn = document.getElementById('fillSampleBtn');
     const participantsList = document.getElementById('participantsList');
@@ -3142,7 +3144,7 @@
     const bracketCourtBadge = document.getElementById('bracketCourtBadge');
     const bracketThirdPlaceBadge = document.getElementById('bracketThirdPlaceBadge');
     const tabsContainer = document.getElementById('tabsContainer');
-    const addCategoryBtn = document.getElementById('addCategoryBtn');
+    let addCategoryBtn = document.getElementById('addCategoryBtn');
     const deleteOrResetActiveCatBtn = document.getElementById('deleteOrResetActiveCatBtn');
     const openScheduleModalBtn = document.getElementById('openScheduleModalBtn');
     const openScoreboardLinksBtn = document.getElementById('openScoreboardLinksBtn');
@@ -3300,12 +3302,17 @@
       deleteOrResetCategoryById(current.id);
     });
 
+    function getRedHoguIconHTML(sizeClass = 'w-4 h-4') {
+      return `<svg viewBox="0 0 64 64" aria-hidden="true" class="${sizeClass} inline-block align-middle shrink-0" style="filter:drop-shadow(0 1px 1.5px rgba(0,0,0,0.4));"><path d="M13 6 L24 4 C24 14 40 14 40 4 L51 6 C47 14 48 22 54 27 L51 47 C47 56 38 61 32 61 C26 61 17 56 13 47 L10 27 C16 22 17 14 13 6 Z" fill="#f2f6fa" stroke="#000000" stroke-width="3.6" stroke-linejoin="round"/><path d="M10.8 27.5 C16.5 21 23 15.5 32 15.5 C41 15.5 47.5 21 53.2 27.5 L50.8 46.8 C47 55.2 38 60 32 60 C26 60 17 55.2 13.2 46.8 Z" fill="#e51c23" stroke="#000000" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 31 L43 31 M20 40 L44 40 M23 49 L41 49 M25 27 L25 51 M39 27 L39 51" fill="none" stroke="#8c0d12" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/><rect x="27" y="21" width="10" height="3.2" rx="1.2" fill="#ffffff" opacity="0.9"/><path d="M13 6 L24 4 C24 14 40 14 40 4 L51 6 C47 14 48 22 54 27 L51 47 C47 56 38 61 32 61 C26 61 17 56 13 47 L10 27 C16 22 17 14 13 6 Z" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/></svg>`;
+    }
+
     function showToast(message, type = 'success') {
       const toastContainer = document.getElementById('toastContainer');
       const toast = document.createElement('div');
       const bgClass = type === 'error' ? 'bg-red-600' : 'bg-slate-800 border border-slate-600';
       toast.className = `${bgClass} text-white px-4 py-3 rounded-xl shadow-2xl text-xs md:text-sm font-bold flex items-center gap-2 transition-all duration-300`;
-      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      const formattedMsg = escapeHtml(message).replace(/\[\[RED_HOGU\]\]/g, getRedHoguIconHTML('w-4 h-4 mr-1'));
+      toast.innerHTML = `<span class="inline-flex items-center gap-1">${formattedMsg}</span>`;
       toastContainer.appendChild(toast);
       setTimeout(() => {
         toast.style.opacity = '0';
@@ -3406,9 +3413,13 @@
       }
 
       const openPrintModalTopBtn = document.getElementById('openPrintModalTopBtn');
+      const liveAddCatBtn = document.getElementById('addCategoryBtn');
+      if (liveAddCatBtn) addCategoryBtn = liveAddCatBtn;
       if (currentRole === 'admin' || currentRole.startsWith('Sân ')) {
-        addCategoryBtn.classList.remove('hidden');
-        addCategoryBtn.classList.add('flex');
+        if (liveAddCatBtn) {
+          liveAddCatBtn.classList.remove('hidden');
+          liveAddCatBtn.classList.add('flex');
+        }
         deleteOrResetActiveCatBtn.classList.remove('hidden');
         deleteOrResetActiveCatBtn.classList.add('flex');
         openScheduleModalBtn.classList.remove('hidden');
@@ -3420,8 +3431,10 @@
           openPrintModalTopBtn.classList.add('flex');
         }
       } else {
-        addCategoryBtn.classList.add('hidden');
-        addCategoryBtn.classList.remove('flex');
+        if (liveAddCatBtn) {
+          liveAddCatBtn.classList.add('hidden');
+          liveAddCatBtn.classList.remove('flex');
+        }
         deleteOrResetActiveCatBtn.classList.add('hidden');
         deleteOrResetActiveCatBtn.classList.remove('flex');
         openScheduleModalBtn.classList.add('hidden');
@@ -3612,10 +3625,32 @@
       for (let courtNo = 1; courtNo <= courtCount; courtNo++) {
         const courtName = `Sân ${courtNo}`;
         const courtCategories = categories.filter(cat => (cat.court || 'Sân 1') === courtName);
+        const courtSpCats = courtCategories.filter(cat => (cat.discipline || 'sparring') !== 'poomsae');
+        const courtPmCats = courtCategories.filter(cat => cat.discipline === 'poomsae');
         const upcoming = getUpcomingMatchesForCourt(courtName).slice(0, 3);
 
+        const pmSummaryRows = (upcoming.length < 3 && courtPmCats.length > 0)
+          ? courtPmCats
+              .filter(cat => cat.poomsaeConfig && cat.poomsaeConfig.stage1Format === 'cutoff')
+              .slice(0, 3 - upcoming.length)
+              .map(cat => {
+                const prog = getCategoryProgressStatus(cat);
+                return `
+                  <div class="court-match-row rounded-md px-1.5 py-1 bg-sky-50 border border-sky-200" title="Quyền · ${escapeHtml(cat.title || 'Quyền Tiêu chuẩn')} · ${escapeHtml(prog.text)}">
+                    <div class="flex items-center justify-between gap-1 min-w-0">
+                      <div class="flex items-center gap-1 min-w-0 flex-1">
+                        <span class="text-[9px] font-black text-sky-700 whitespace-nowrap shrink-0">🥋 Quyền</span>
+                        <span class="court-match-category text-[9px] font-semibold text-slate-700 truncate min-w-0">${escapeHtml(cat.title || 'Quyền Tiêu chuẩn')}</span>
+                      </div>
+                      <span class="text-[8px] font-black whitespace-nowrap shrink-0 text-sky-700">${escapeHtml(prog.text.replace(/[()]/g, ''))}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')
+          : '';
+
         let emptyMessage = '';
-        if (upcoming.length === 0) {
+        if (upcoming.length === 0 && !pmSummaryRows) {
           if (courtCategories.length === 0) {
             emptyMessage = 'Chưa có nội dung được phân cho sân này.';
           } else if (courtCategories.some(cat => !cat.isBracketVisible)) {
@@ -3644,14 +3679,31 @@
           `;
         }).join('');
 
+        let discTagHtml = '';
+        if (courtSpCats.length > 0 && courtPmCats.length > 0) {
+          discTagHtml = `<span class="text-[8px] font-black px-1.5 py-0.5 rounded bg-purple-100 text-purple-700 whitespace-nowrap">ĐK &amp; Quyền</span>`;
+        } else if (courtPmCats.length > 0) {
+          discTagHtml = `<span class="text-[8px] font-black px-1.5 py-0.5 rounded bg-sky-100 text-sky-700 whitespace-nowrap">🥋 Poomsae</span>`;
+        } else if (courtSpCats.length > 0) {
+          discTagHtml = `<span class="inline-flex items-center gap-0.5 text-[8px] font-black px-1.5 py-0.5 rounded bg-red-100 text-red-700 whitespace-nowrap">${getRedHoguIconHTML('w-3 h-3')}<span>Kyorugi</span></span>`;
+        }
+
+        const totalBadgeText = upcoming.length
+          ? `${upcoming.length} trận`
+          : (courtPmCats.length ? `${courtPmCats.length} mục` : 'Trống');
+        const hasActivity = upcoming.length > 0 || Boolean(pmSummaryRows);
+
         cards.push(`
           <article class="court-status-card bg-white border border-slate-200 rounded-lg p-1.5 shadow-sm min-w-0 overflow-hidden">
             <div class="flex items-center justify-between gap-1 mb-1 pb-1 border-b border-slate-100">
-              <span class="text-[11px] font-black uppercase tracking-wide text-slate-800 whitespace-nowrap">${courtName}</span>
-              <span class="text-[8px] font-extrabold px-1.5 py-0.5 rounded-full whitespace-nowrap ${upcoming.length ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}">${upcoming.length ? `${upcoming.length} trận` : 'Trống'}</span>
+              <div class="flex items-center gap-1 min-w-0">
+                <span class="text-[11px] font-black uppercase tracking-wide text-slate-800 whitespace-nowrap">${courtName}</span>
+                ${discTagHtml}
+              </div>
+              <span class="text-[8px] font-extrabold px-1.5 py-0.5 rounded-full whitespace-nowrap ${hasActivity ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}">${totalBadgeText}</span>
             </div>
             <div class="space-y-1">
-              ${matchRows || `<div class="text-[9px] leading-tight text-slate-500 italic px-1 py-1">${emptyMessage}</div>`}
+              ${(matchRows + pmSummaryRows) || `<div class="text-[9px] leading-tight text-slate-500 italic px-1 py-1">${emptyMessage}</div>`}
             </div>
           </article>
         `);
@@ -3867,12 +3919,25 @@
     function updateCategoryCourt(newCourt) {
       if (currentRole !== 'admin') return;
       const current = getActiveCategory();
+      if (!current) return;
+      const prevCourt = current.court || 'Sân 1';
+      if (prevCourt === newCourt) return;
       current.court = newCourt;
       sidebarCourtSelect.value = newCourt;
       toolbarCourtSelect.value = newCourt;
       bracketCourtBadge.textContent = `SÂN THI ĐẤU: ${newCourt.toUpperCase()}`;
       renderCategoryTabs();
       saveOneCategoryToFirebase(current, true);
+      if (typeof pushCourtMatchesToScoreboard === 'function') {
+        setTimeout(() => {
+          pushCourtMatchesToScoreboard(prevCourt);
+          pushCourtMatchesToScoreboard(newCourt);
+        }, 180);
+      }
+      if (typeof window._onCategoryCourtChanged === 'function') {
+        window._onCategoryCourtChanged(current, prevCourt, newCourt);
+      }
+      showToast(`Đã chuyển "${current.title}" sang ${newCourt}!`);
     }
 
     sidebarCourtSelect.addEventListener('change', (e) => updateCategoryCourt(e.target.value));
@@ -9817,87 +9882,164 @@
       };
 
       const pubDiscSel = document.getElementById('publicDisciplineFilter');
+      function updatePublicDisciplineIconUI() {
+        const iconEl = document.getElementById('publicDisciplineHoguIcon');
+        if (!pubDiscSel || !iconEl) return;
+        const isSp = pubDiscSel.value === 'sparring';
+        iconEl.classList.toggle('hidden', !isSp);
+        iconEl.classList.toggle('inline-flex', isSp);
+        pubDiscSel.classList.toggle('pl-6', isSp);
+        pubDiscSel.classList.toggle('px-2', !isSp);
+        pubDiscSel.classList.toggle('pr-2', isSp);
+      }
       if (pubDiscSel) {
         pubDiscSel.addEventListener('change', (e) => {
           publicDisciplineFilter = e.target.value;
+          updatePublicDisciplineIconUI();
           const vis = getVisibleCategories();
           if (vis.length && !vis.some(c => c.id === activeCategoryId)) {
             activeCategoryId = vis[0].id;
           }
           syncUIFromActiveCategory();
         });
+        updatePublicDisciplineIconUI();
       }
 
-      // ================= SWITCH DISCIPLINE (ĐỐI KHÁNG <-> QUYỀN) =================
-      function setActiveCategoryDiscipline(nextDisc) {
-        const current = getActiveCategory();
-        if (!current || !canEditCategory(current)) return;
-        const disc = nextDisc === 'poomsae' ? 'poomsae' : 'sparring';
-        if ((current.discipline || 'sparring') === disc) return;
+      // ================= SWITCH DISCIPLINE (ĐỐI KHÁNG <-> QUYỀN — PHÂN HÓA ĐỘC LẬP TỪNG SÂN) =================
+      const lastActiveCatIdByDiscipline = { sparring: null, poomsae: null };
+      const ALL_COURT_NAMES = ['Sân 1', 'Sân 2', 'Sân 3', 'Sân 4', 'Sân 5', 'Sân 6'];
 
-        current.discipline = disc;
-        if (disc === 'poomsae') {
-          ensurePoomsaeCfg(current);
-          if (!['single', 'team2', 'team3'].includes(current.compType)) {
-            current.compType = 'single';
-          }
-          if (!current.title || /^Hạng cân\s+\d+$/i.test(current.title.trim())) {
-            current.title = `Quyền Tiêu chuẩn Cá nhân ${current.id}`;
-          }
-          // Với Quyền vòng tròn, mở bảng luôn để thấy ngay danh sách thi
-          if (current.poomsaeConfig.stage1Format === 'cutoff') {
-            current.isBracketVisible = true;
-          }
-        } else {
-          if (/^Quyền Tiêu chuẩn/i.test(current.title || '')) {
-            current.title = `Hạng cân ${current.id}`;
-          }
-          const validSizes = [4, 8, 16, 32, 64, 128];
-          if (!validSizes.includes(Number(current.size))) {
-            const ns = validSizes.find(s => s >= current.participants.length) || 8;
-            current.size = ns;
-            while (current.participants.length < ns) {
-              current.participants.push(createEmptyParticipant(current.participants.length, current.compType));
-            }
+      function pickSeparateCourtForDiscipline(targetDisc, fallbackCourt = 'Sân 1') {
+        if (currentRole.startsWith('Sân ')) return currentRole;
+        const wantPoomsae = (targetDisc === 'poomsae');
+        const sameDiscCats = categories.filter(c => isPoomsaeCat(c) === wantPoomsae);
+        if (sameDiscCats.length > 0) {
+          const remembered = sameDiscCats.find(c => c.id === lastActiveCatIdByDiscipline[targetDisc]);
+          return (remembered && remembered.court) || sameDiscCats[0].court || fallbackCourt;
+        }
+        // Chưa có nội dung nào của bộ môn này -> tự chọn sân khác với các sân đang tổ chức bộ môn còn lại
+        const otherDiscCourts = new Set(
+          categories
+            .filter(c => isPoomsaeCat(c) !== wantPoomsae)
+            .map(c => c.court || 'Sân 1')
+        );
+        const freeCourt = ALL_COURT_NAMES.find(cn => !otherDiscCourts.has(cn));
+        if (freeCourt) return freeCourt;
+        return fallbackCourt === 'Sân 1' ? 'Sân 2' : 'Sân 1';
+      }
+
+      function setActiveCategoryDiscipline(nextDisc) {
+        if (currentRole === 'viewer') return;
+        const current = getActiveCategory();
+        const disc = nextDisc === 'poomsae' ? 'poomsae' : 'sparring';
+        const curDisc = current ? (isPoomsaeCat(current) ? 'poomsae' : 'sparring') : 'sparring';
+        if (current) {
+          lastActiveCatIdByDiscipline[curDisc] = current.id;
+        }
+        if (current && curDisc === disc) return;
+
+        // Nếu đang lọc bộ môn ở thanh trên khác với môn sắp chuyển -> tự đồng bộ bộ lọc để không bị ẩn nội dung
+        if (publicDisciplineFilter !== 'ALL' && publicDisciplineFilter !== disc) {
+          publicDisciplineFilter = disc;
+          if (pubDiscSel) {
+            pubDiscSel.value = disc;
+            updatePublicDisciplineIconUI();
           }
         }
 
-        saveOneCategoryToFirebase(current, true);
+        // Tìm danh sách nội dung thuộc môn muốn chuyển (giữ nguyên nội dung & sân của môn cũ!)
+        const editableCandidates = categories.filter(c => {
+          if (isPoomsaeCat(c) !== (disc === 'poomsae')) return false;
+          if (currentRole.startsWith('Sân ') && (c.court || 'Sân 1') !== currentRole) return false;
+          return true;
+        });
+
+        if (editableCandidates.length > 0) {
+          const remembered = editableCandidates.find(c => c.id === lastActiveCatIdByDiscipline[disc]);
+          const targetCat = remembered || editableCandidates[0];
+          // Nếu đang lọc 1 sân cụ thể không chứa targetCat (chế độ Admin) -> mở lọc tất cả các sân để thấy rõ cả 2 sân
+          if (currentRole === 'admin' && publicFilterCourt !== 'ALL' && (targetCat.court || 'Sân 1') !== publicFilterCourt) {
+            publicFilterCourt = 'ALL';
+            const courtFilterEl = document.getElementById('publicCourtFilter');
+            if (courtFilterEl) courtFilterEl.value = 'ALL';
+          }
+          activeCategoryId = targetCat.id;
+          lastActiveCatIdByDiscipline[disc] = targetCat.id;
+          isSummaryView = false;
+          syncUIFromActiveCategory();
+          showToast(disc === 'poomsae'
+            ? `🥋 Đang mở QUYỀN: "${targetCat.title}" (${targetCat.court || 'Sân 1'})`
+            : `[[RED_HOGU]] Đang mở ĐỐI KHÁNG: "${targetCat.title}" (${targetCat.court || 'Sân 1'})`);
+          return;
+        }
+
+        // Chưa có nội dung nào của bộ môn này -> tự tạo mới 1 nội dung riêng & phân sang sân tách biệt (tránh đè lên sân Đối kháng / Quyền)
+        const assignedCourt = pickSeparateCourtForDiscipline(disc, current?.court || 'Sân 1');
+        if (currentRole === 'admin' && publicFilterCourt !== 'ALL' && publicFilterCourt !== assignedCourt) {
+          publicFilterCourt = 'ALL';
+          const courtFilterEl = document.getElementById('publicCourtFilter');
+          if (courtFilterEl) courtFilterEl.value = 'ALL';
+        }
+        const newId = Math.max(...categories.map(c => c.id), 0) + 1;
+        const defaultTitle = disc === 'poomsae'
+          ? `Quyền Tiêu chuẩn ${categories.filter(isPoomsaeCat).length + 1}`
+          : `Hạng cân ${categories.filter(c => !isPoomsaeCat(c)).length + 1}`;
+        const newCat = createNewCategory(newId, defaultTitle, 8, assignedCourt, 'single', disc);
+        if (current) newCat.tournamentName = current.tournamentName;
+        if (disc === 'poomsae') {
+          ensurePoomsaeCfg(newCat);
+          newCat.poomsaeConfig.stage1Format = 'cutoff';
+          newCat.isBracketVisible = true;
+        }
+        categories.push(newCat);
+        activeCategoryId = newCat.id;
+        lastActiveCatIdByDiscipline[disc] = newCat.id;
+        isSummaryView = false;
+        saveOneCategoryToFirebase(newCat, true);
         syncUIFromActiveCategory();
         showToast(disc === 'poomsae'
-          ? '🥋 Đã chuyển sang chế độ thi đấu QUYỀN TIÊU CHUẨN (Cá nhân - Đôi - Đồng đội)!'
-          : '🥊 Đã chuyển sang chế độ thi đấu ĐỐI KHÁNG!');
+          ? `🥋 Đã tạo mục QUYỀN TIÊU CHUẨN tại ${assignedCourt} (tách riêng sân với Đối kháng)!`
+          : `[[RED_HOGU]] Đã tạo mục ĐỐI KHÁNG tại ${assignedCourt} (tách riêng sân với Quyền)!`);
       }
 
       document.getElementById('btnDisciplineSparring').addEventListener('click', () => setActiveCategoryDiscipline('sparring'));
       document.getElementById('btnDisciplinePoomsae').addEventListener('click', () => setActiveCategoryDiscipline('poomsae'));
 
-      // Nâng cấp nút "+ Thêm Nội Dung" tạo đúng môn đang chọn
+      // Nâng cấp nút "+ Thêm Nội Dung" (cập nhật lại biến addCategoryBtn để không bị mất nút khi đăng nhập!)
       const origAddCatBtn = document.getElementById('addCategoryBtn');
       const newAddCatBtn = origAddCatBtn.cloneNode(true);
       origAddCatBtn.parentNode.replaceChild(newAddCatBtn, origAddCatBtn);
+      addCategoryBtn = newAddCatBtn;
       newAddCatBtn.addEventListener('click', () => {
+        if (currentRole === 'viewer') return;
         const current = getActiveCategory();
-        const assignedCourt = currentRole.startsWith('Sân ') ? currentRole : (current?.court || 'Sân 1');
-        const newId = Math.max(...categories.map(c => c.id), 0) + 1;
+        const curDisc = current ? (isPoomsaeCat(current) ? 'poomsae' : 'sparring') : 'sparring';
         const targetDisc = publicDisciplineFilter === 'poomsae'
           ? 'poomsae'
-          : (publicDisciplineFilter === 'sparring' ? 'sparring' : (current?.discipline || 'sparring'));
+          : (publicDisciplineFilter === 'sparring' ? 'sparring' : curDisc);
+        const assignedCourt = currentRole.startsWith('Sân ')
+          ? currentRole
+          : (current && curDisc === targetDisc
+              ? (current.court || 'Sân 1')
+              : pickSeparateCourtForDiscipline(targetDisc, current?.court || 'Sân 1'));
+        const newId = Math.max(...categories.map(c => c.id), 0) + 1;
         const defaultTitle = targetDisc === 'poomsae'
           ? `Quyền Tiêu chuẩn ${categories.filter(isPoomsaeCat).length + 1}`
           : `Hạng cân ${categories.filter(c => !isPoomsaeCat(c)).length + 1}`;
         const newCat = createNewCategory(newId, defaultTitle, 8, assignedCourt, 'single', targetDisc);
         if (current) newCat.tournamentName = current.tournamentName;
         if (targetDisc === 'poomsae') {
+          ensurePoomsaeCfg(newCat);
           newCat.poomsaeConfig.stage1Format = 'cutoff';
           newCat.isBracketVisible = true;
         }
         categories.push(newCat);
         activeCategoryId = newCat.id;
+        lastActiveCatIdByDiscipline[targetDisc] = newCat.id;
         isSummaryView = false;
         saveOneCategoryToFirebase(newCat, true);
         syncUIFromActiveCategory();
-        showToast(`Đã thêm nội dung ${targetDisc === 'poomsae' ? '🥋 Quyền' : '🥊 Đối kháng'}: "${newCat.title}"!`);
+        showToast(`Đã thêm nội dung ${targetDisc === 'poomsae' ? '🥋 Quyền' : '[[RED_HOGU]] Đối kháng'}: "${newCat.title}" (${assignedCourt})!`);
       });
 
       // ================= POOMSAE RANKING & WT TIE-BREAK CALCULATION =================
@@ -10588,6 +10730,7 @@
       const origDrawBtn = document.getElementById('drawBtn');
       const wrappedDrawBtn = origDrawBtn.cloneNode(true);
       origDrawBtn.parentNode.replaceChild(wrappedDrawBtn, origDrawBtn);
+      drawBtn = wrappedDrawBtn;
       wrappedDrawBtn.addEventListener('click', () => {
         const cur = getActiveCategory();
         if (!cur || !canEditCategory(cur)) return;
@@ -10681,6 +10824,7 @@
         // Chạy đồng bộ gốc (giữ 100% logic Đối kháng)
         origSyncUIFromActiveCategory();
         if (!current) return;
+        lastActiveCatIdByDiscipline[isPm ? 'poomsae' : 'sparring'] = current.id;
 
         // Cập nhật nút chuyển Bộ môn trong Sidebar
         const btnSp = document.getElementById('btnDisciplineSparring');
@@ -10690,11 +10834,11 @@
           btnSp.disabled = !editable;
           btnPm.disabled = !editable;
           btnSp.className = !isPm
-            ? 'py-1.5 px-2.5 rounded-lg text-xs font-black uppercase tracking-wide transition-all cursor-pointer bg-gradient-to-r from-red-600 to-orange-600 text-white shadow'
-            : 'py-1.5 px-2.5 rounded-lg text-xs font-black uppercase tracking-wide transition-all cursor-pointer bg-slate-900 text-slate-400 hover:text-white';
+            ? 'py-1.5 px-2.5 rounded-lg text-xs font-black uppercase tracking-wide transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-red-600 to-orange-600 text-white shadow'
+            : 'py-1.5 px-2.5 rounded-lg text-xs font-black uppercase tracking-wide transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 bg-slate-900 text-slate-400 hover:text-white';
           btnPm.className = isPm
-            ? 'py-1.5 px-2.5 rounded-lg text-xs font-black uppercase tracking-wide transition-all cursor-pointer bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow'
-            : 'py-1.5 px-2.5 rounded-lg text-xs font-black uppercase tracking-wide transition-all cursor-pointer bg-slate-900 text-slate-400 hover:text-white';
+            ? 'py-1.5 px-2.5 rounded-lg text-xs font-black uppercase tracking-wide transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow'
+            : 'py-1.5 px-2.5 rounded-lg text-xs font-black uppercase tracking-wide transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 bg-slate-900 text-slate-400 hover:text-white';
         }
 
         const pmSidebar = document.getElementById('poomsaeSidebarControls');
@@ -11634,6 +11778,22 @@
         const r = _prevSaveOneForMeta(cat, immediate);
         syncAllCourtMetaToFirebase(immediate);
         return r;
+      };
+
+      window._onCategoryCourtChanged = function(cat, prevCourt, newCourt) {
+        if (cat && isPoomsaeCat(cat)) {
+          const prevPmCat = categories.find(c => isPoomsaeCat(c) && (c.court || 'Sân 1') === prevCourt && categoryHasRealDataForCourt(c));
+          if (prevPmCat) {
+            pushPoomsaeQueueForCategory(prevPmCat, true);
+          } else {
+            const prevDb = getScoreboardDbForCourt(prevCourt, courtScoreboardUrls[prevCourt]);
+            if (prevDb) prevDb.ref(getPoomsaePath(prevCourt, 'queue')).set([]).catch(() => {});
+          }
+          if (categoryHasRealDataForCourt(cat)) {
+            pushPoomsaeQueueForCategory(cat, true);
+          }
+        }
+        syncAllCourtMetaToFirebase(true);
       };
 
       const _prevSaveAllForMeta = saveAllCategoriesToFirebase;
