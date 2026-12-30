@@ -733,6 +733,39 @@
     .srpt-sig-title { font-size: 12px; font-weight: 900; text-transform: uppercase; color: #000000; }
     .srpt-sig-sub { font-size: 11px; font-style: italic; color: #555555; margin-bottom: 52px; }
     .srpt-sig-line { width: 78%; border-top: 1px dotted #444444; }
+    .srpt-sig-name { margin-top: 5px; font-size: 12px; font-weight: 900; color: #000000; }
+    .srpt-officials-box {
+      border: 1.5px solid #333333;
+      border-radius: 5px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+      font-size: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .srpt-officials-title {
+      font-size: 11.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #000000;
+      margin-bottom: 5px;
+      border-bottom: 1px dashed #999999;
+      padding-bottom: 3px;
+    }
+    .srpt-officials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px 10px;
+    }
+    .srpt-officials-subgrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 10px;
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px dotted #bbbbbb;
+    }
     .srpt-footer-credit { margin-top: 12px; text-align: right; font-size: 10px; color: #666666; }
 
     @media print {
@@ -1871,11 +1904,11 @@
               <div id="pmScoreP1Lbl" class="text-xs font-black uppercase text-amber-400">Bài quyền 1</div>
               <div class="grid grid-cols-3 gap-2.5">
                 <div>
-                  <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Chính xác (0–4.0)</label>
+                  <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Kỹ thuật (0–4.0)</label>
                   <input id="pmInP1Acc" type="number" step="0.001" min="0" max="4" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-center font-black text-sm text-orange-300" />
                 </div>
                 <div>
-                  <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Trình diễn (0–6.0)</label>
+                  <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Trình bày (0–6.0)</label>
                   <input id="pmInP1Pres" type="number" step="0.001" min="0" max="6" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-center font-black text-sm text-yellow-200" />
                 </div>
                 <div>
@@ -1889,11 +1922,11 @@
               <div id="pmScoreP2Lbl" class="text-xs font-black uppercase text-sky-400">Bài quyền 2</div>
               <div class="grid grid-cols-3 gap-2.5">
                 <div>
-                  <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Chính xác (0–4.0)</label>
+                  <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Kỹ thuật (0–4.0)</label>
                   <input id="pmInP2Acc" type="number" step="0.001" min="0" max="4" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-center font-black text-sm text-orange-300" />
                 </div>
                 <div>
-                  <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Trình diễn (0–6.0)</label>
+                  <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Trình bày (0–6.0)</label>
                   <input id="pmInP2Pres" type="number" step="0.001" min="0" max="6" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-center font-black text-sm text-yellow-200" />
                 </div>
                 <div>
@@ -1959,7 +1992,7 @@
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Trình diễn (TB)</label>
+                  <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Trình bày (TB)</label>
                   <input id="pmElimBPres" type="number" step="0.001" min="0" max="6" placeholder="Xét hòa" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-center font-bold text-xs text-yellow-200" />
                 </div>
                 <div class="flex flex-col justify-center items-center bg-slate-950/80 rounded-lg border border-blue-500/40 px-2 py-1">
@@ -1991,7 +2024,7 @@
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Trình diễn (TB)</label>
+                  <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Trình bày (TB)</label>
                   <input id="pmElimRPres" type="number" step="0.001" min="0" max="6" placeholder="Xét hòa" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-center font-bold text-xs text-yellow-200" />
                 </div>
                 <div class="flex flex-col justify-center items-center bg-slate-950/80 rounded-lg border border-red-500/40 px-2 py-1">
@@ -3894,12 +3927,47 @@
       showToast(`Đã chuyển sang: ${cfg.badge}`);
     });
 
+    let tournamentTitlePushTimer = null;
+    function syncTournamentNameToConnectedCourts(newName, targetCourtOnly = null) {
+      if (currentRole === 'viewer') return;
+      const cleanName = String(newName || '').trim();
+      if (!cleanName) return;
+      const payload = { tournamentName: cleanName, updatedAt: Date.now() };
+      const courts = targetCourtOnly
+        ? [targetCourtOnly]
+        : (currentRole.startsWith('Sân ') ? [currentRole] : Object.keys(courtScoreboardUrls || {}));
+
+      courts.forEach(courtName => {
+        const dbUrl = courtScoreboardUrls && courtScoreboardUrls[courtName];
+        if (!dbUrl) return;
+        const sbDb = getScoreboardDbForCourt(courtName, dbUrl);
+        if (!sbDb) return;
+        sbDb.ref(getSparringPath(courtName, 'schema_meta')).set(payload).catch(() => {});
+        sbDb.ref(getPoomsaePath(courtName, 'schema_meta')).set(payload).catch(() => {});
+      });
+    }
+
     tournamentNameInput.addEventListener('input', (e) => {
       const current = getActiveCategory();
       autoResizeTournamentNameInput();
       if (!canEditCategory(current)) return;
-      current.tournamentName = e.target.value;
-      saveOneCategoryToFirebase(current, false);
+      const nextVal = e.target.value;
+      categories.forEach(c => {
+        if (canEditCategory(c)) c.tournamentName = nextVal;
+      });
+      if (currentRole === 'admin') {
+        clearTimeout(tournamentTitlePushTimer);
+        tournamentTitlePushTimer = setTimeout(() => {
+          saveAllCategoriesToFirebase();
+          syncTournamentNameToConnectedCourts(nextVal);
+        }, 700);
+      } else {
+        saveOneCategoryToFirebase(current, false);
+        clearTimeout(tournamentTitlePushTimer);
+        tournamentTitlePushTimer = setTimeout(() => {
+          syncTournamentNameToConnectedCourts(nextVal, current.court || currentRole);
+        }, 700);
+      }
     });
 
     function updateCategoryTitle(newTitle) {
@@ -7366,6 +7434,9 @@
         latest.matchContent = latestMatched.content;
         latest.schemaCatId = latestMatched.schemaCatId;
         latest.schemaMatchId = latestMatched.schemaMatchId;
+        if (latestMatched.tournamentName && (!latest.topTitle || latest.topTitle === 'BẢNG ĐIỂM FOX-TAEKWONDO')) {
+          latest.topTitle = latestMatched.tournamentName;
+        }
         return latest;
       }).catch(() => {});
     }
@@ -7383,6 +7454,10 @@
       sbDb.ref(getSparringPath(courtName, 'schema_queue')).set(queuePayload).catch(err => {
         console.warn(`Lỗi đẩy lịch trận xuống ${courtName}:`, err);
       });
+      const tNameForCourt = (queuePayload.find(x => x.tournamentName) || getActiveCategory() || categories[0] || {}).tournamentName || '';
+      if (tNameForCourt) {
+        sbDb.ref(getSparringPath(courtName, 'schema_meta')).set({ tournamentName: String(tNameForCourt).trim(), updatedAt: Date.now() }).catch(() => {});
+      }
 
       if (!allowActiveBoardSync) return;
 
@@ -9330,6 +9405,7 @@
         matchFinished: true,
         finalWinnerSide: winSide || boardMatchData.matchWinnerSide || snap?.finalWinnerSide || '',
         winReason: boardMatchData.winReason || snap?.winReason || 'PTF',
+        officials: snap?.officials || boardMatchData.officials || { chiefReferee: '', secretary: '', referees: { R1: '', R2: '', R3: '' } },
         rounds: roundsList
       };
     }
@@ -9382,6 +9458,7 @@
         matchFinished: Boolean(finalWinnerSide),
         finalWinnerSide: finalWinnerSide,
         winReason: sc.winReason || (finalWinnerSide ? 'PTF' : ''),
+        officials: { chiefReferee: '', secretary: '', referees: { R1: '', R2: '', R3: '' } },
         rounds: rounds
       };
     }
@@ -9646,6 +9723,19 @@
         ${winnerBannerHTML}
         ${summaryTableHTML}
 
+        <div class="srpt-officials-box">
+          <div class="srpt-officials-title">TỔ TRỌNG TÀI ĐIỀU HÀNH TRẬN ĐẤU</div>
+          <div class="srpt-officials-grid">
+            <div><b>R1:</b> ${d.officials?.referees?.R1 ? escapeHtml(d.officials.referees.R1) : '..............................'}</div>
+            <div><b>R2:</b> ${d.officials?.referees?.R2 ? escapeHtml(d.officials.referees.R2) : '..............................'}</div>
+            <div><b>R3:</b> ${d.officials?.referees?.R3 ? escapeHtml(d.officials.referees.R3) : '..............................'}</div>
+          </div>
+          <div class="srpt-officials-subgrid">
+            <div><b>Trọng tài chính:</b> ${d.officials?.chiefReferee ? escapeHtml(d.officials.chiefReferee) : '........................................'}</div>
+            <div><b>Thư ký bàn:</b> ${d.officials?.secretary ? escapeHtml(d.officials.secretary) : '........................................'}</div>
+          </div>
+        </div>
+
         <div class="srpt-section-title">
           <span>II. THỐNG KÊ CHI TIẾT TỪNG HIỆP ĐẤU</span>
           <span style="font-size:11px; font-weight:700;">Ghi nhận theo thời gian thực (Điểm &amp; Lỗi)</span>
@@ -9658,11 +9748,13 @@
             <div class="srpt-sig-title">TRỌNG TÀI CHÍNH</div>
             <div class="srpt-sig-sub">(Ký và ghi rõ họ tên)</div>
             <div class="srpt-sig-line"></div>
+            ${d.officials?.chiefReferee ? `<div class="srpt-sig-name">${escapeHtml(d.officials.chiefReferee)}</div>` : ''}
           </div>
           <div class="srpt-sig-col">
             <div class="srpt-sig-title">THƯ KÝ BÀN</div>
             <div class="srpt-sig-sub">(Ký và ghi rõ họ tên)</div>
             <div class="srpt-sig-line"></div>
+            ${d.officials?.secretary ? `<div class="srpt-sig-name">${escapeHtml(d.officials.secretary)}</div>` : ''}
           </div>
           <div class="srpt-sig-col">
             <div class="srpt-sig-title">TỔNG TRỌNG TÀI / BTC</div>
@@ -10176,7 +10268,7 @@
             ? `<div class="font-black text-slate-900">${Number(row.sc.p2Score).toFixed(3)}</div><div class="text-[10px] text-slate-500">${row.sc.p2Acc != null ? Number(row.sc.p2Acc).toFixed(3) : '-'} | ${row.sc.p2Pres != null ? Number(row.sc.p2Pres).toFixed(3) : '-'}</div>`
             : `<span class="text-slate-400">—</span>`;
           const finalStr = row.hasScore
-            ? `<div class="text-base font-black text-amber-700">${row.finalScore.toFixed(3)}</div>${row.presentationAvg != null ? `<div class="text-[10px] font-bold text-slate-500">TD: ${row.presentationAvg.toFixed(3)}</div>` : ''}`
+            ? `<div class="text-base font-black text-amber-700">${row.finalScore.toFixed(3)}</div>${row.presentationAvg != null ? `<div class="text-[10px] font-bold text-slate-500">TB: ${row.presentationAvg.toFixed(3)}</div>` : ''}`
             : `<span class="text-xs font-bold text-slate-400 italic">Chưa chấm</span>`;
 
           return `
@@ -10305,7 +10397,7 @@
         const a1Raw = document.getElementById('pmInP1Acc').value.trim();
         const pr1Raw = document.getElementById('pmInP1Pres').value.trim();
         if (a1Raw === '' && pr1Raw === '') {
-          showToast('Vui lòng nhập điểm Chính xác hoặc Trình diễn!', 'error');
+          showToast('Vui lòng nhập điểm Kỹ thuật hoặc Trình bày!', 'error');
           return;
         }
         const a1 = Number((parseFloat(a1Raw) || 0).toFixed(3));
@@ -11218,6 +11310,9 @@
         if (!payload.length) {
           if (!silent) showToast('Nội dung Quyền này chưa có VĐV / trận đấu để đẩy xuống sân!', 'error');
           return;
+        }
+        if (cat.tournamentName) {
+          sbDb.ref(getPoomsaePath(courtName, 'schema_meta')).set({ tournamentName: String(cat.tournamentName).trim(), updatedAt: Date.now() }).catch(() => {});
         }
         sbDb.ref(getPoomsaePath(courtName, 'queue')).set(payload).then(() => {
           if (!silent) showToast(`📤 Đã đẩy ${payload.length} lượt/trận Quyền xuống ${courtName}!`);
