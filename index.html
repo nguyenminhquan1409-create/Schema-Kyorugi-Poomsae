@@ -385,7 +385,7 @@
         overflow: visible !important;
         background: white !important;
       }
-      #leftSidebar, #actionToolbar, #toastContainer, #scrollToTopBtn, #categoryTabsBar, #courtStatusBoard, #topGlobalBar, #matchDetailModal, #athleteProfileModal, #excelModal, #authModal, #pinSettingModal, #scheduleModal, #scoreboardLinksModal, #printSelectionModal, #viewerZoomTarget, #poomsaeStageBar, #poomsaeScoreModal, #poomsaeElimMatchModal, #schemaInfoSyncBar {
+      #leftSidebar, #actionToolbar, #toastContainer, #scrollToTopBtn, #categoryTabsBar, #courtStatusBoard, #topGlobalBar, #matchDetailModal, #athleteProfileModal, #excelModal, #authModal, #pinSettingModal, #scheduleModal, #scoreboardLinksModal, #regSyncModal, #printSelectionModal, #viewerZoomTarget, #poomsaeStageBar, #poomsaeScoreModal, #poomsaeElimMatchModal, #schemaInfoSyncBar {
         display: none !important;
       }
       body.batch-printing-mode > *:not(#batchPrintContainer) {
@@ -1588,6 +1588,60 @@
     <!-- PHẢI: SƠ ĐỒ THI ĐẤU HOẶC BẢNG TỔNG HỢP TOÀN ĐOÀN -->
     <div id="rightArea" class="flex-1 h-full relative overflow-hidden flex flex-col bg-slate-50">
       
+      <!-- MODAL ĐỒNG BỘ TỰ ĐỘNG TỪ CỔNG ĐĂNG KÝ (CHỈ LẤY KHI BTC ĐÃ KHÓA ĐĂNG KÝ) -->
+      <div id="regSyncModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[96] flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-6 text-white shadow-2xl my-auto space-y-4">
+          <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-black uppercase tracking-wider text-sky-400">📥 Đồng Bộ Từ Cổng Đăng Ký (HLV)</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">Dùng chung Firebase Bảng điểm • Chỉ lấy dữ liệu sau khi BTC bấm KHÓA ĐĂNG KÝ</p>
+            </div>
+            <button id="closeRegSyncModalBtn" type="button" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 cursor-pointer text-lg font-bold">✕</button>
+          </div>
+
+          <div id="regSyncStatusBox" class="p-4 rounded-xl bg-slate-950 border border-slate-700 space-y-2 text-xs">
+            <div class="font-bold text-slate-300">⏳ Đang kiểm tra trạng thái Cổng Đăng Ký...</div>
+          </div>
+
+          <div class="space-y-2.5 bg-slate-800/60 border border-slate-700 rounded-xl p-3.5 text-xs">
+            <div class="font-black uppercase text-amber-300 text-[11px]">Tùy chọn khi tổng hợp dữ liệu lên Schema:</div>
+            <div class="grid grid-cols-1 gap-2">
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-900 border border-slate-700 font-bold cursor-pointer">
+                <input type="radio" name="regSyncModeRadio" value="replace" checked class="accent-emerald-500 w-4 h-4" />
+                <span class="text-emerald-300">Thay mới toàn bộ &amp; tạo lại sơ đồ theo bản chốt ĐK mới nhất</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-900 border border-slate-700 font-bold cursor-pointer">
+                <input type="radio" name="regSyncModeRadio" value="update_info" class="accent-amber-500 w-4 h-4" />
+                <span class="text-amber-300">Chỉ cập nhật lại thông tin VĐV / Tên giải (giữ nguyên nhánh &amp; kết quả đã đấu)</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-900 border border-slate-700 font-bold cursor-pointer">
+                <input type="radio" name="regSyncModeRadio" value="merge" class="accent-sky-500 w-4 h-4" />
+                <span>Thêm mới nội dung chưa có vào Schema hiện tại</span>
+              </label>
+            </div>
+            <label class="flex items-center gap-2 font-bold text-amber-200 cursor-pointer">
+              <input type="checkbox" id="regSyncAutoDrawChk" checked class="w-4 h-4 accent-amber-500 rounded" />
+              <span>🎲 Tự động bốc thăm ngẫu nhiên luôn cho các nội dung đồng bộ về</span>
+            </label>
+            <label class="flex items-center gap-2 font-bold text-orange-300 cursor-pointer">
+              <input type="checkbox" id="regSyncThirdPlaceChk" class="w-4 h-4 accent-orange-500 rounded" />
+              <span>🥉 Tổ chức đấu Tranh Hạng 3 (bỏ chọn = Đồng hạng 3)</span>
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
+            <a href="dangky.html" target="_blank" rel="noopener noreferrer"
+              class="py-2 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-600 font-bold text-xs">
+              📝 Mở Trang Đăng Ký ↗
+            </a>
+            <button id="execRegSyncNowBtn" type="button" disabled
+              class="py-2.5 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-black text-xs uppercase shadow-lg cursor-pointer">
+              📥 LẤY DỮ LIỆU VÀO SCHEMA NGAY
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- MODAL KẾT NỐI BẢNG ĐIỂM THEO TỪNG SÂN -->
       <div id="scoreboardLinksModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-[95] flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 text-white shadow-2xl my-auto">
@@ -1782,6 +1836,10 @@
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
+          <button id="openRegSyncModalBtn" type="button" class="hidden py-1.5 px-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs items-center gap-1.5 shrink-0 shadow-md cursor-pointer" title="Tự động lấy dữ liệu từ Cổng Đăng Ký sau khi BTC khóa đăng ký">
+            <span id="regSyncBtnDot" class="w-2 h-2 rounded-full bg-slate-900/50"></span>
+            <span id="regSyncBtnText">📥 Cổng Đăng Ký</span>
+          </button>
           <button id="openScoreboardLinksBtn" type="button" class="hidden py-1.5 px-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs items-center gap-1.5 shrink-0 shadow-md cursor-pointer">
             🔗 Kết Nối Bảng Điểm
           </button>
@@ -2151,6 +2209,9 @@
           </div>
         </div>
 
+        <!-- THANH CẢNH BÁO CÂN KÝ TỰ ĐỘNG TỪ TAB TRỌNG TÀI (CÁ NHÂN DƯ 2 LẦN / ĐỘI ĐỒNG ĐỘI DƯ TỔNG KÝ) -->
+        <div id="schemaWeighInWarningBar" class="hidden no-print px-4 md:px-6 py-2 bg-red-50 border-b-2 border-red-300 text-xs shrink-0"></div>
+
         <!-- Vùng cuộn của Sơ đồ -->
         <div id="bracketViewport" class="flex-1 overflow-auto bracket-scrollbar px-4 md:px-8 pb-12 bg-slate-50 relative">
           <div id="exportArea" class="bg-slate-50 min-w-max">
@@ -2494,6 +2555,9 @@
         size: size,
         hasThirdPlaceMatch: Boolean(c?.hasThirdPlaceMatch),
         isBracketVisible: Boolean(c?.isBracketVisible),
+        ...(c?.teamMaxWeight ? { teamMaxWeight: Number(c.teamMaxWeight) } : {}),
+        ...(c?.teamMaxWeightFemale ? { teamMaxWeightFemale: Number(c.teamMaxWeightFemale) } : {}),
+        ...(c?.teamMaxWeightMale ? { teamMaxWeightMale: Number(c.teamMaxWeightMale) } : {}),
         participants: Array.from({ length: size }, (_, i) => {
           const rp = rawParts[i] || {};
           const rawMembers = Array.isArray(rp.members) ? rp.members : Object.values(rp.members || {});
@@ -2505,6 +2569,10 @@
               dob: rm.dob || "",
               memberId: rm.memberId || "",
               belt: rm.belt || "",
+              ageGroup: rm.ageGroup || "",
+              weight1: rm.weight1 !== undefined ? rm.weight1 : "",
+              weight2: rm.weight2 !== undefined ? rm.weight2 : "",
+              weighInTeamCheck: Boolean(rm.weighInTeamCheck),
               hasAvatar: Boolean(rm.hasAvatar),
               photoUrl: rm.photoUrl || ""
             };
@@ -2517,6 +2585,10 @@
             dob: rp.dob || "",
             memberId: rp.memberId || "",
             belt: rp.belt || "",
+            ageGroup: rp.ageGroup || "",
+            weight1: rp.weight1 !== undefined ? rp.weight1 : "",
+            weight2: rp.weight2 !== undefined ? rp.weight2 : "",
+            weighInTeamCheck: Boolean(rp.weighInTeamCheck),
             members: normalizedMembers,
             hasAvatar: Boolean(rp.hasAvatar),
             photoUrl: rp.photoUrl || ""
@@ -3459,6 +3531,12 @@
         openScheduleModalBtn.classList.add('flex');
         openScoreboardLinksBtn.classList.remove('hidden');
         openScoreboardLinksBtn.classList.add('flex');
+        const regSyncBtnEl = document.getElementById('openRegSyncModalBtn');
+        if (regSyncBtnEl) {
+          const showRegBtn = (currentRole === 'admin');
+          regSyncBtnEl.classList.toggle('hidden', !showRegBtn);
+          regSyncBtnEl.classList.toggle('flex', showRegBtn);
+        }
         if (openPrintModalTopBtn) {
           openPrintModalTopBtn.classList.remove('hidden');
           openPrintModalTopBtn.classList.add('flex');
@@ -3474,6 +3552,11 @@
         openScheduleModalBtn.classList.remove('flex');
         openScoreboardLinksBtn.classList.add('hidden');
         openScoreboardLinksBtn.classList.remove('flex');
+        const regSyncBtnElHide = document.getElementById('openRegSyncModalBtn');
+        if (regSyncBtnElHide) {
+          regSyncBtnElHide.classList.add('hidden');
+          regSyncBtnElHide.classList.remove('flex');
+        }
         if (openPrintModalTopBtn) {
           openPrintModalTopBtn.classList.add('hidden');
           openPrintModalTopBtn.classList.remove('flex');
@@ -4459,6 +4542,7 @@
                 </svg>
               </button>
             </div>
+            ${(() => { const w = isRealDrawParticipant(p) ? buildBracketWeighInPillHtml(current, p, true) : { html: '' }; return w.html ? `<div class="col-span-12 pl-12 -mt-0.5">${w.html}</div>` : ''; })()}
           `;
         } else {
           row.className = 'grid grid-cols-12 gap-1.5 items-start bg-slate-950/60 p-2 rounded-xl border border-slate-800';
@@ -4528,6 +4612,7 @@
                 </svg>
               </button>
             </div>
+            ${(() => { const w = isRealDrawParticipant(p) ? buildBracketWeighInPillHtml(current, p, true) : { html: '' }; return w.html ? `<div class="col-span-12 pt-1 border-t border-slate-800/80">${w.html}</div>` : ''; })()}
           `;
         }
 
@@ -4810,6 +4895,330 @@
     const r3BlueInput = document.getElementById('r3BlueInput');
     const r3RedInput = document.getElementById('r3RedInput');
 
+
+    /* ================= ĐỒNG BỘ & CẢNH BÁO CÂN KÝ TỪ TAB TRỌNG TÀI (dangky.html) ================= */
+    let liveRegAthletesMap = {};
+    let liveRegToleranceByAge = {};
+
+    function scNormalizeText(str) {
+      return String(str || '').trim().toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+    }
+
+    function scSlugAgeKey(str) {
+      return scNormalizeText(str).replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+    }
+
+    function scParseWeightNum(v) {
+      if (v === null || v === undefined) return null;
+      const s = String(v).trim().replace(/,/g, '.');
+      if (!s) return null;
+      const n = parseFloat(s);
+      return (!isNaN(n) && n > 0) ? (Math.round(n * 1000) / 1000) : null;
+    }
+
+    function scFormatKg(v) {
+      if (v === null || v === undefined || isNaN(v)) return '';
+      const r = Math.round(Number(v) * 100) / 100;
+      return Number.isInteger(r) ? String(r) : r.toFixed(2).replace(/0$/, '');
+    }
+
+    function scParseIndividualWeightLimit(title) {
+      const norm = scNormalizeText(title || '');
+      if (!norm) return null;
+      let m = norm.match(/(?:tren|>|\+)\s*(\d+(?:[.,]\d+)?)\s*kg/);
+      if (!m) m = norm.match(/(?:tren|>)\s*(\d+(?:[.,]\d+)?)\b/);
+      if (m) return { type: 'open', minKg: parseFloat(m[1].replace(',', '.')), maxKg: null };
+      m = norm.match(/(?:khong qua|<=|duoi|-)\s*(\d+(?:[.,]\d+)?)\s*kg/);
+      if (!m) m = norm.match(/(\d+(?:[.,]\d+)?)\s*kg/);
+      if (m) return { type: 'max', maxKg: parseFloat(m[1].replace(',', '.')) };
+      return null;
+    }
+
+    function scGetToleranceKgForAge(ageGroupLabel, catTitle = '') {
+      const map = liveRegToleranceByAge || {};
+      const entries = Object.values(map).filter(Boolean);
+      if (!entries.length) return 0;
+
+      const tryMatch = (lbl) => {
+        if (!lbl) return null;
+        const k = scSlugAgeKey(lbl);
+        if (map[k]) return map[k];
+        const nl = scNormalizeText(lbl);
+        return entries.find(x => scNormalizeText(x.label || '') === nl) || null;
+      };
+
+      let hit = tryMatch(ageGroupLabel);
+      if (!hit && catTitle) {
+        const nt = scNormalizeText(catTitle);
+        hit = entries.find(x => x.label && nt.includes(scNormalizeText(x.label))) || null;
+      }
+      if (!hit) return 0;
+      const val = Math.max(0, parseFloat(String(hit.value ?? 0).replace(',', '.')) || 0);
+      const unit = hit.unit === 'kg' ? 'kg' : 'g';
+      return unit === 'kg' ? (Math.round(val * 1000) / 1000) : (Math.round((val / 1000) * 1000) / 1000);
+    }
+
+    function scFindLiveRegAthlete(personObj, unitFallback = '') {
+      const list = Object.values(liveRegAthletesMap || {}).filter(Boolean);
+      if (!list.length || !personObj) return null;
+      const pId = scNormalizeText(personObj.memberId || '');
+      if (pId) {
+        const byId = list.find(a => scNormalizeText(a.memberId || '') === pId);
+        if (byId) return byId;
+      }
+      const pName = scNormalizeText(personObj.name || '');
+      const pUnit = scNormalizeText(personObj.unit || unitFallback || '');
+      if (!pName) return null;
+      if (pUnit) {
+        const exact = list.find(a => scNormalizeText(a.name || '') === pName && scNormalizeText(a.unitName || '') === pUnit);
+        if (exact) return exact;
+      }
+      return list.find(a => scNormalizeText(a.name || '') === pName) || null;
+    }
+
+    function scEvaluateSingleFighterWeighIn(cat, personObj, unitFallback = '', isForTeamContext = false) {
+      const live = scFindLiveRegAthlete(personObj, unitFallback);
+      const src = live || personObj || {};
+      const w1 = scParseWeightNum(src.weight1 !== undefined && src.weight1 !== '' ? src.weight1 : personObj?.weight1);
+      const w2 = scParseWeightNum(src.weight2 !== undefined && src.weight2 !== '' ? src.weight2 : personObj?.weight2);
+      const teamChecked = Boolean(live ? live.weighInTeamCheck : personObj?.weighInTeamCheck);
+
+      // Khi kiểm tra thành viên trong đội đồng đội: lấy hạng cân cá nhân của chính VĐV (nếu có) để biết họ có quá ký CN không
+      const indTitle = isForTeamContext ? (live?.dkCategory || '') : (cat?.title || '');
+      const limit = indTitle ? scParseIndividualWeightLimit(indTitle) : null;
+      const tolKg = scGetToleranceKgForAge(src.ageGroup || personObj?.ageGroup || '', indTitle || cat?.title || '');
+      const allowedMax = (limit && limit.type === 'max')
+        ? (Math.round((limit.maxKg + tolKg) * 1000) / 1000) : null;
+
+      const evalOne = (w) => {
+        if (w === null) return 'empty';
+        if (!limit || limit.type === 'open') return 'pass';
+        return w <= allowedMax ? 'pass' : 'over';
+      };
+
+      const s1 = evalOne(w1);
+      const s2 = evalOne(w2);
+      const overweightBoth = Boolean(limit && limit.type === 'max' && s1 === 'over' && s2 === 'over');
+      const passed = Boolean(s1 === 'pass' || s2 === 'pass');
+      const validWs = [w1, w2].filter(v => v !== null);
+      const minWeight = validWs.length ? Math.min(...validWs) : null;
+
+      // Trọng tài tick đồng đội cho VĐV quá ký CN -> lấy số ký thấp nhất; VĐV đạt hoặc chỉ thi ĐĐ -> tự lấy số ký thấp nhất
+      let effectiveTeamWeight = null;
+      if (minWeight !== null) {
+        if (overweightBoth) {
+          if (teamChecked) effectiveTeamWeight = minWeight;
+        } else {
+          effectiveTeamWeight = minWeight;
+        }
+      }
+
+      return { w1, w2, s1, s2, limit, tolKg, allowedMax, overweightBoth, passed, minWeight, teamChecked, effectiveTeamWeight };
+    }
+
+    function scParseTeamCapFromCat(cat) {
+      const compType = cat?.compType || 'single';
+      const norm = scNormalizeText(cat?.title || '');
+      if (compType === 'team_mix') {
+        let maxF = Number(cat?.teamMaxWeightFemale) || null;
+        let maxM = Number(cat?.teamMaxWeightMale) || null;
+        if (!maxF) {
+          const mf = norm.match(/(?:khong qua\s*)?(\d+(?:[.,]\d+)?)\s*kg\s*\/\s*2\s*vdv\s*nu/);
+          if (mf) maxF = parseFloat(mf[1].replace(',', '.'));
+        }
+        if (!maxM) {
+          const mm = norm.match(/(\d+(?:[.,]\d+)?)\s*kg\s*\/\s*2\s*vdv\s*nam/);
+          if (mm) maxM = parseFloat(mm[1].replace(',', '.'));
+        }
+        return { isMix: true, maxFemale: maxF, maxMale: maxM, maxTotal: null };
+      }
+      let maxTotal = Number(cat?.teamMaxWeight) || null;
+      if (!maxTotal) {
+        const m = norm.match(/khong qua\s*(\d+(?:[.,]\d+)?)\s*kg/);
+        if (m) maxTotal = parseFloat(m[1].replace(',', '.'));
+      }
+      return { isMix: false, maxFemale: null, maxMale: null, maxTotal };
+    }
+
+    function scEvaluateParticipantWeighIn(cat, player) {
+      if (!cat || (cat.discipline || 'sparring') !== 'sparring' || !player || player.isEmpty) return null;
+      const compType = cat.compType || 'single';
+      if (compType === 'single') {
+        const ev = scEvaluateSingleFighterWeighIn(cat, player, player.unit || '', false);
+        return { mode: 'single', ...ev };
+      }
+
+      const cap = scParseTeamCapFromCat(cat);
+      const members = Array.isArray(player.members) ? player.members : [];
+      const activeMembers = members.filter(m => m && (m.name || '').trim());
+      if (!activeMembers.length) return null;
+
+      const memberEvals = members.map((m, idx) => {
+        if (!m || !(m.name || '').trim()) return { idx, role: m?.role || `VĐV ${idx + 1}`, name: '', empty: true, evalInfo: null, usedWeight: null };
+        const ev = scEvaluateSingleFighterWeighIn(cat, m, player.unit || '', true);
+        const roleNorm = scNormalizeText(m.role || '');
+        const isFemale = roleNorm.includes('nu') || (compType === 'team_mix' && idx < 2);
+        return { idx, role: m.role || `VĐV ${idx + 1}`, name: m.name, empty: false, isFemale, evalInfo: ev, usedWeight: ev.effectiveTeamWeight };
+      });
+
+      const realEvals = memberEvals.filter(x => !x.empty);
+      const weighedReal = realEvals.filter(x => x.usedWeight !== null);
+      const totalWeight = Math.round(weighedReal.reduce((s, x) => s + x.usedWeight, 0) * 1000) / 1000;
+      const allWeighed = realEvals.length > 0 && weighedReal.length === realEvals.length;
+
+      let femaleTotal = 0, maleTotal = 0, femaleWeighed = 0, maleWeighed = 0, femaleCount = 0, maleCount = 0;
+      let isOverweight = false;
+      let overDetail = '';
+
+      if (cap.isMix) {
+        const fems = realEvals.filter(x => x.isFemale);
+        const mals = realEvals.filter(x => !x.isFemale);
+        femaleCount = fems.length; maleCount = mals.length;
+        const fW = fems.filter(x => x.usedWeight !== null);
+        const mW = mals.filter(x => x.usedWeight !== null);
+        femaleWeighed = fW.length; maleWeighed = mW.length;
+        femaleTotal = Math.round(fW.reduce((s, x) => s + x.usedWeight, 0) * 1000) / 1000;
+        maleTotal = Math.round(mW.reduce((s, x) => s + x.usedWeight, 0) * 1000) / 1000;
+
+        const overF = Boolean(cap.maxFemale && femaleTotal > cap.maxFemale);
+        const overM = Boolean(cap.maxMale && maleTotal > cap.maxMale);
+        isOverweight = overF || overM;
+        const pts = [];
+        if (overF) pts.push(`2 Nữ ${scFormatKg(femaleTotal)}/${cap.maxFemale}kg`);
+        if (overM) pts.push(`2 Nam ${scFormatKg(maleTotal)}/${cap.maxMale}kg`);
+        overDetail = pts.join(' • ');
+      } else if (cap.maxTotal && totalWeight > cap.maxTotal) {
+        isOverweight = true;
+        overDetail = `${scFormatKg(totalWeight)}/${cap.maxTotal}kg (+${scFormatKg(totalWeight - cap.maxTotal)}kg)`;
+      }
+
+      return {
+        mode: 'team',
+        cap,
+        memberEvals,
+        realCount: realEvals.length,
+        weighedCount: weighedReal.length,
+        totalWeight,
+        allWeighed,
+        femaleTotal, maleTotal, femaleWeighed, maleWeighed, femaleCount, maleCount,
+        isOverweight,
+        overDetail
+      };
+    }
+
+    function buildBracketWeighInPillHtml(cat, player, darkTheme = false) {
+      const info = scEvaluateParticipantWeighIn(cat, player);
+      if (!info) return { html: '', isAlert: false };
+
+      if (info.mode === 'single') {
+        if (info.overweightBoth) {
+          return {
+            isAlert: true,
+            html: `<div class="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px] font-black uppercase shadow-xs">⚠️ DƯ KÝ (${scFormatKg(info.w1)} / ${scFormatKg(info.w2)} kg • ≤${scFormatKg(info.allowedMax)}kg)</div>`
+          };
+        }
+        if (info.passed && info.minWeight !== null) {
+          const okCls = darkTheme
+            ? 'bg-emerald-950/90 border-emerald-500/60 text-emerald-300'
+            : 'bg-emerald-100 border-emerald-300 text-emerald-800';
+          return {
+            isAlert: false,
+            html: `<div class="mt-0.5 inline-flex items-center gap-1 px-1.5 py-0.5 rounded border ${okCls} text-[10px] font-black">⚖️ ${scFormatKg(info.minWeight)} kg</div>`
+          };
+        }
+        return { html: '', isAlert: false };
+      }
+
+      // Team Sparring
+      if (info.weighedCount === 0) return { html: '', isAlert: false };
+      if (info.isOverweight) {
+        return {
+          isAlert: true,
+          html: `<div class="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px] font-black uppercase shadow-xs">⚠️ DƯ KÝ ĐỘI: ${escapeHtml(info.overDetail)}</div>`
+        };
+      }
+      if (info.cap.isMix) {
+        const cls = info.allWeighed
+          ? (darkTheme ? 'bg-emerald-950/90 border-emerald-500/60 text-emerald-300' : 'bg-emerald-100 border-emerald-300 text-emerald-800')
+          : (darkTheme ? 'bg-amber-950/80 border-amber-500/60 text-amber-300' : 'bg-amber-50 border-amber-300 text-amber-800');
+        return {
+          isAlert: false,
+          html: `<div class="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded border ${cls} text-[10px] font-black">⚖️ Nữ ${scFormatKg(info.femaleTotal)}/${info.cap.maxFemale || '?'} • Nam ${scFormatKg(info.maleTotal)}/${info.cap.maxMale || '?'}kg ${info.allWeighed ? '✔' : `(${info.weighedCount}/${info.realCount})`}</div>`
+        };
+      }
+      const cls = info.allWeighed
+        ? (darkTheme ? 'bg-emerald-950/90 border-emerald-500/60 text-emerald-300' : 'bg-emerald-100 border-emerald-300 text-emerald-800')
+        : (darkTheme ? 'bg-amber-950/80 border-amber-500/60 text-amber-300' : 'bg-amber-50 border-amber-300 text-amber-800');
+      return {
+        isAlert: false,
+        html: `<div class="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded border ${cls} text-[10px] font-black">⚖️ Tổng: ${scFormatKg(info.totalWeight)}/${info.cap.maxTotal || '?'} kg ${info.allWeighed ? '✔' : `(${info.weighedCount}/${info.realCount} VĐV)`}</div>`
+      };
+    }
+
+    function renderSchemaWeighInWarningBar() {
+      const bar = document.getElementById('schemaWeighInWarningBar');
+      if (!bar) return;
+      const alerts = [];
+      (categories || []).forEach(c => {
+        if ((c.discipline || 'sparring') !== 'sparring') return;
+        const isCurrent = c.id === activeCategoryId;
+        (c.participants || []).forEach(p => {
+          if (!p || !isRealDrawParticipant(p)) return;
+          const ev = scEvaluateParticipantWeighIn(c, p);
+          if (!ev) return;
+          if (ev.mode === 'single' && ev.overweightBoth) {
+            alerts.push({
+              catId: c.id,
+              catTitle: c.title,
+              isCurrent,
+              text: `[${c.title}] VĐV ${p.name} (${p.unit || '---'}): DƯ KÝ cả 2 lần (${scFormatKg(ev.w1)}kg / ${scFormatKg(ev.w2)}kg > ≤${scFormatKg(ev.allowedMax)}kg)`
+            });
+          } else if (ev.mode === 'team' && ev.isOverweight) {
+            alerts.push({
+              catId: c.id,
+              catTitle: c.title,
+              isCurrent,
+              text: `[${c.title}] Đội ${p.unit || p.name}: DƯ TỔNG SỐ KÝ (${ev.overDetail})`
+            });
+          }
+        });
+      });
+
+      if (!alerts.length) {
+        bar.classList.add('hidden');
+        bar.innerHTML = '';
+        return;
+      }
+
+      alerts.sort((a, b) => (b.isCurrent ? 1 : 0) - (a.isCurrent ? 1 : 0));
+      bar.classList.remove('hidden');
+      bar.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+          <span class="font-black uppercase text-red-700 text-xs">⚠️ CẢNH BÁO DƯ KÝ TỪ TRỌNG TÀI (${alerts.length} trường hợp cần xử lý)</span>
+          <span class="text-[10px] font-bold text-red-600">Bấm vào cảnh báo để mở nhanh nội dung tương ứng</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
+          ${alerts.map(a => `
+            <button type="button" data-jump-cat-id="${a.catId}"
+              class="schema-weighin-jump-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-all ${a.isCurrent ? 'bg-red-600 text-white shadow-xs' : 'bg-white border border-red-300 text-red-800 hover:bg-red-100'}">
+              <span>⛔ ${escapeHtml(a.text)}</span>
+            </button>
+          `).join('')}
+        </div>`;
+
+      bar.querySelectorAll('.schema-weighin-jump-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = Number(btn.getAttribute('data-jump-cat-id'));
+          if (cid && categories.some(x => x.id === cid)) {
+            activeCategoryId = cid;
+            isSummaryView = false;
+            syncUIFromActiveCategory();
+          }
+        });
+      });
+    }
+
     function renderFighterAndAvatarsInModal(cat, player, sidePrefix) {
       const hasP = player && !player.isEmpty;
       const compType = cat.compType || 'single';
@@ -4848,12 +5257,21 @@
           );
         }
 
+        const wInfo = hasP ? scEvaluateParticipantWeighIn(cat, player) : null;
+        let wHtml = '';
+        if (wInfo && wInfo.mode === 'single' && (wInfo.w1 !== null || wInfo.w2 !== null)) {
+          const wDetail = `L1: ${wInfo.w1 !== null ? scFormatKg(wInfo.w1) + 'kg' : '—'} • L2: ${wInfo.w2 !== null ? scFormatKg(wInfo.w2) + 'kg' : '—'}`;
+          wHtml = wInfo.overweightBoth
+            ? `<div class="mt-1 px-2 py-1 rounded-lg bg-red-600/90 border border-red-300 text-white font-black text-[11px]">⚠️ DƯ KÝ CẢ 2 LẦN (${wDetail} • Tối đa ${scFormatKg(wInfo.allowedMax)}kg)</div>`
+            : `<div class="mt-1 px-2 py-1 rounded-lg bg-emerald-950/80 border border-emerald-400/60 text-emerald-200 font-bold text-[11px]">⚖️ Cân ký: ${wDetail} (${wInfo.passed ? 'ĐẠT' : 'Chờ lần 2'})</div>`;
+        }
         infoBlock.innerHTML = `
           <div><span class="${labelColor} font-semibold">Ngày sinh:</span> <strong class="text-white">${escapeHtml(hasP && player.dob ? player.dob : '---')}</strong></div>
           <div><span class="${labelColor} font-semibold">Hạng cân:</span> <strong class="text-amber-300">${escapeHtml(cat.title || '---')}</strong></div>
           <div><span class="${labelColor} font-semibold">Đơn vị:</span> <strong class="text-white">${escapeHtml(hasP && player.unit ? player.unit : '---')}</strong></div>
           <div><span class="${labelColor} font-semibold">Mã hội viên:</span> <strong class="text-emerald-300">${escapeHtml(hasP && player.memberId ? player.memberId : '---')}</strong></div>
           <div><span class="${labelColor} font-semibold">Cấp đai:</span> <strong class="text-yellow-300">${escapeHtml(hasP && player.belt ? player.belt : '---')}</strong></div>
+          ${wHtml}
         `;
       } else {
         document.getElementById(`${sidePrefix}Name`).textContent = hasP
@@ -4892,20 +5310,37 @@
           });
         }
 
+        const teamWInfo = hasP ? scEvaluateParticipantWeighIn(cat, player) : null;
         const membersHtml = cfg.slots.map((slotLabel, idx) => {
           const m = (hasP && player.members?.[idx]) ? player.members[idx] : {};
           const rLabel = m.role || slotLabel || `VĐV ${idx + 1}`;
           const mDetails = [m.dob ? `NS: ${m.dob}` : '', m.memberId ? `Mã: ${m.memberId}` : '', m.belt ? `Đai: ${m.belt}` : ''].filter(Boolean).join(' • ');
+          const mEval = teamWInfo?.memberEvals?.[idx];
+          const mWeightTag = (mEval && mEval.usedWeight !== null)
+            ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-[10px] font-black">⚖️ ${scFormatKg(mEval.usedWeight)}kg</span>`
+            : '';
           return `
             <div class="bg-slate-950/60 border border-white/10 rounded-lg px-2.5 py-1.5">
-              <div class="font-bold text-white">${escapeHtml(rLabel)}: <span class="text-amber-300">${escapeHtml(m.name || '---')}</span></div>
+              <div class="font-bold text-white">${escapeHtml(rLabel)}: <span class="text-amber-300">${escapeHtml(m.name || '---')}</span>${mWeightTag}</div>
               ${mDetails ? `<div class="text-[10px] text-slate-300 mt-0.5">${escapeHtml(mDetails)}</div>` : ''}
             </div>
           `;
         }).join('');
 
+        let teamTotalBanner = '';
+        if (teamWInfo && teamWInfo.mode === 'team' && teamWInfo.weighedCount > 0) {
+          if (teamWInfo.isOverweight) {
+            teamTotalBanner = `<div class="mt-1 px-2.5 py-1.5 rounded-lg bg-red-600/90 border border-red-300 text-white font-black text-[11px]">⚠️ CẢNH BÁO DƯ KÝ ĐỘI: ${escapeHtml(teamWInfo.overDetail)}</div>`;
+          } else if (teamWInfo.cap.isMix) {
+            teamTotalBanner = `<div class="mt-1 px-2.5 py-1.5 rounded-lg bg-emerald-950/80 border border-emerald-400/60 text-emerald-200 font-bold text-[11px]">⚖️ Tổng ký: 2 Nữ ${scFormatKg(teamWInfo.femaleTotal)}/${teamWInfo.cap.maxFemale || '?'}kg • 2 Nam ${scFormatKg(teamWInfo.maleTotal)}/${teamWInfo.cap.maxMale || '?'}kg</div>`;
+          } else {
+            teamTotalBanner = `<div class="mt-1 px-2.5 py-1.5 rounded-lg bg-emerald-950/80 border border-emerald-400/60 text-emerald-200 font-bold text-[11px]">⚖️ Tổng ký đội: ${scFormatKg(teamWInfo.totalWeight)} / ${teamWInfo.cap.maxTotal || '?'} kg (${teamWInfo.weighedCount}/${teamWInfo.realCount} VĐV)</div>`;
+          }
+        }
+
         infoBlock.innerHTML = `
           <div><span class="${labelColor} font-semibold">Nội dung:</span> <strong class="text-amber-300">${escapeHtml(cat.title || '---')} (${escapeHtml(cfg.label)})</strong></div>
+          ${teamTotalBanner}
           <div class="pt-1 space-y-1">${membersHtml}</div>
         `;
       }
@@ -5404,8 +5839,9 @@
     }
 
     function renderBracket() {
-      // Cập nhật bảng sân cả khi dữ liệu VĐV / kết quả được chỉnh trực tiếp trên sơ đồ.
+      // Cập nhật bảng sân & cảnh báo cân ký cả khi dữ liệu VĐV / kết quả được chỉnh trực tiếp trên sơ đồ.
       renderCourtStatusBoard();
+      renderSchemaWeighInWarningBar();
       const current = getActiveCategory();
       if (!current || !current.isBracketVisible) {
         emptyState.classList.remove('hidden');
@@ -5483,6 +5919,8 @@
             ? (match.isBye ? 'TRANH HẠNG 3 • MIỄN ĐẤU (BYE)' : '🥉 TRANH HẠNG 3 (2 TRẬN THUA BK)')
             : (match.isBye ? 'MIỄN ĐẤU (BYE) • TỰ ĐỘNG VÀO VÒNG SAU' : `Nhánh ${mIndex + 1} • Xem chi tiết`);
 
+          const p1Weigh = hasP1 ? buildBracketWeighInPillHtml(current, match.p1, false) : { html: '', isAlert: false };
+          const p2Weigh = hasP2 ? buildBracketWeighInPillHtml(current, match.p2, false) : { html: '', isAlert: false };
           matchWrapper.innerHTML = `
             <div class="match-card-box bg-white rounded-xl shadow-sm hover:shadow-md ${cardBorderClass} relative z-10 cursor-pointer transition-all">
               <div class="${headerBgClass} px-3 py-1.5 text-[10px] font-bold flex items-center justify-between uppercase border-b rounded-t-xl">
@@ -5497,10 +5935,11 @@
 
               <div class="athletes-pair-box relative">
                 <!-- VĐV Xanh -->
-                <div class="p-2.5 border-l-4 border-b border-slate-200 flex justify-between items-center gap-2 select-none ${match.winnerPos === 1 ? 'border-l-blue-600 bg-blue-50/90' : 'border-l-blue-500'}">
+                <div class="p-2.5 border-l-4 border-b border-slate-200 flex justify-between items-center gap-2 select-none ${p1Weigh.isAlert ? 'border-l-red-600 bg-red-50/95' : (match.winnerPos === 1 ? 'border-l-blue-600 bg-blue-50/90' : 'border-l-blue-500')}">
                   <div class="flex flex-col pr-1 flex-1 min-w-0">
                     <span class="text-xs xl:text-sm break-words ${match.winnerPos === 1 ? 'font-black text-blue-900' : 'font-semibold text-slate-800'}">${escapeHtml(p1Name)}</span>
                     <span class="text-[11px] text-slate-500 font-medium break-words mt-0.5">Đơn vị: <strong class="text-slate-700">${escapeHtml(p1Unit)}</strong></span>
+                    ${p1Weigh.html}
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     ${match.winnerPos === 1 ? '<span class="text-blue-600 text-xs font-black">✔</span>' : ''}
@@ -5509,10 +5948,11 @@
                 </div>
 
                 <!-- VĐV Đỏ -->
-                <div class="p-2.5 border-l-4 flex justify-between items-center gap-2 select-none ${scoreSummary ? '' : 'rounded-b-xl'} ${match.winnerPos === 2 ? 'border-l-red-600 bg-red-50/90' : 'border-l-red-500'}">
+                <div class="p-2.5 border-l-4 flex justify-between items-center gap-2 select-none ${scoreSummary ? '' : 'rounded-b-xl'} ${p2Weigh.isAlert ? 'border-l-red-600 bg-red-50/95' : (match.winnerPos === 2 ? 'border-l-red-600 bg-red-50/90' : 'border-l-red-500')}">
                   <div class="flex flex-col pr-1 flex-1 min-w-0">
                     <span class="text-xs xl:text-sm break-words ${match.winnerPos === 2 ? 'font-black text-red-900' : 'font-semibold text-slate-800'}">${escapeHtml(p2Name)}</span>
                     <span class="text-[11px] text-slate-500 font-medium break-words mt-0.5">Đơn vị: <strong class="text-slate-700">${escapeHtml(p2Unit)}</strong></span>
+                    ${p2Weigh.html}
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     ${match.winnerPos === 2 ? '<span class="text-red-600 text-xs font-black">✔</span>' : ''}
@@ -11922,6 +12362,623 @@
       }
 
       setTimeout(() => syncAllCourtMetaToFirebase(false), 1200);
+
+      // ================= MODULE TỰ ĐỘNG LẤY DỮ LIỆU TỪ CỔNG ĐĂNG KÝ (CHỈ KHI BTC ĐÃ KHÓA) =================
+      const REG_LAST_LOCKED_STORAGE_KEY = 'viho_last_imported_reg_locked_at_v1';
+      const regSyncMetaRef = tournamentRef.child('regSyncMeta');
+      let lastImportedRegLockedAt = Number(localStorage.getItem(REG_LAST_LOCKED_STORAGE_KEY) || 0);
+      let latestRegConfigCache = null;
+      let regAutoSyncBusy = false;
+      let regPortalListenerAttached = false;
+
+      function getRegistrationDbInstance() {
+        return getScoreboardDbForCourt('Sân 1', DEFAULT_SCOREBOARD_DB_URL);
+      }
+
+      function schemaHasActiveCompetitionResults() {
+        return (categories || []).some(cat => {
+          if (cat.winners && Object.keys(cat.winners).length > 0) return true;
+          if (cat.matchScores && Object.keys(cat.matchScores).length > 0) return true;
+          const pc = cat.poomsaeConfig;
+          if (pc) {
+            if (pc.cutoffScores && Object.keys(pc.cutoffScores).length > 0) return true;
+            if (pc.stage2CutoffScores && Object.keys(pc.stage2CutoffScores).length > 0) return true;
+            if (pc.elimScores && Object.keys(pc.elimScores).length > 0) return true;
+            if (pc.stage2MatchScores && Object.keys(pc.stage2MatchScores).length > 0) return true;
+          }
+          return false;
+        });
+      }
+
+      function updateRegSyncButtonBadge(cfg) {
+        const btn = document.getElementById('openRegSyncModalBtn');
+        const dot = document.getElementById('regSyncBtnDot');
+        const txt = document.getElementById('regSyncBtnText');
+        if (!btn || !dot || !txt) return;
+        const visCls = currentRole === 'admin' ? 'flex' : 'hidden';
+        if (!cfg) {
+          dot.className = 'w-2 h-2 rounded-full bg-slate-600';
+          txt.textContent = '📥 Cổng Đăng Ký';
+          return;
+        }
+        const locked = !!cfg.isLocked;
+        const lockedAt = Number(cfg.lockedAt || 0);
+        if (!locked) {
+          dot.className = 'w-2 h-2 rounded-full bg-amber-300';
+          txt.textContent = '🔓 ĐK Đang Mở';
+          btn.className = 'py-1.5 px-3.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 border border-slate-500 font-black text-xs items-center gap-1.5 shrink-0 shadow cursor-pointer ' + visCls;
+        } else if (lockedAt > lastImportedRegLockedAt) {
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-300 animate-ping';
+          txt.textContent = '🔒 Đã Khóa ĐK (Chưa nạp)';
+          btn.className = 'py-1.5 px-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs items-center gap-1.5 shrink-0 shadow-lg cursor-pointer ' + visCls;
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-950';
+          txt.textContent = '✅ Đã ĐB Đăng Ký';
+          btn.className = 'py-1.5 px-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs items-center gap-1.5 shrink-0 shadow-md cursor-pointer ' + visCls;
+        }
+      }
+
+      async function renderRegSyncModalStatus() {
+        const box = document.getElementById('regSyncStatusBox');
+        const execBtn = document.getElementById('execRegSyncNowBtn');
+        if (!box || !execBtn) return;
+        box.innerHTML = '<div class="font-bold text-slate-300">⏳ Đang tải trạng thái mới nhất từ Cổng Đăng Ký...</div>';
+        execBtn.disabled = true;
+
+        try {
+          const regDb = getRegistrationDbInstance();
+          if (!regDb) throw new Error('Chưa kết nối Firebase bảng điểm');
+          const [cfgSnap, unitSnap, athSnap] = await Promise.all([
+            regDb.ref('registration_v1/config').once('value'),
+            regDb.ref('registration_v1/units').once('value'),
+            regDb.ref('registration_v1/athletes').once('value')
+          ]);
+          const cfg = cfgSnap.val() || null;
+          latestRegConfigCache = cfg;
+          updateRegSyncButtonBadge(cfg);
+
+          if (!cfg) {
+            box.innerHTML = '<div class="text-amber-300 font-bold">⚠️ Chưa có dữ liệu khởi tạo trên Cổng Đăng Ký (dangky.html).</div>';
+            return;
+          }
+
+          const units = Object.values(unitSnap.val() || {}).filter(Boolean);
+          const aths = Object.values(athSnap.val() || {}).filter(Boolean);
+          const maleCnt = aths.filter(a => a.gender !== 'Nữ').length;
+          const femaleCnt = aths.filter(a => a.gender === 'Nữ').length;
+          const isLocked = !!cfg.isLocked;
+          const lockedStr = cfg.lockedAt ? new Date(cfg.lockedAt).toLocaleString('vi-VN') : '---';
+          const lastSyncStr = lastImportedRegLockedAt ? new Date(lastImportedRegLockedAt).toLocaleString('vi-VN') : 'Chưa đồng bộ lần nào';
+
+          box.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800">
+              <div class="font-black text-sm text-white uppercase">${escapeHtml(cfg.tournamentName || 'GIẢI TAEKWONDO')}</div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black ${isLocked ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/50' : 'bg-amber-500/20 text-amber-300 border border-amber-400/50'}">
+                ${isLocked ? '🔒 ĐÃ KHÓA ĐĂNG KÝ' : '🔓 ĐANG MỞ ĐĂNG KÝ'}
+              </span>
+            </div>
+            <div class="grid grid-cols-4 gap-2 text-center pt-1">
+              <div class="bg-slate-900 rounded-lg p-2 border border-slate-800"><div class="text-[10px] text-slate-400 uppercase">Đơn vị</div><div class="text-lg font-black text-white">${units.length}</div></div>
+              <div class="bg-slate-900 rounded-lg p-2 border border-slate-800"><div class="text-[10px] text-slate-400 uppercase">Tổng VĐV</div><div class="text-lg font-black text-sky-400">${aths.length}</div></div>
+              <div class="bg-slate-900 rounded-lg p-2 border border-slate-800"><div class="text-[10px] text-slate-400 uppercase">Nam</div><div class="text-lg font-black text-blue-400">${maleCnt}</div></div>
+              <div class="bg-slate-900 rounded-lg p-2 border border-slate-800"><div class="text-[10px] text-slate-400 uppercase">Nữ</div><div class="text-lg font-black text-pink-400">${femaleCnt}</div></div>
+            </div>
+            <div class="text-[11px] text-slate-300 space-y-1 pt-1">
+              <div>• Thời điểm BTC khóa sổ: <b class="text-amber-300">${isLocked ? lockedStr : 'Chưa khóa'}</b></div>
+              <div>• Lần gần nhất Schema lấy về: <b class="text-emerald-300">${lastSyncStr}</b></div>
+            </div>
+            ${!isLocked
+              ? '<div class="p-2.5 rounded-lg bg-red-950/70 border border-red-500/50 text-red-200 font-bold">⛔ Quy định: Schema CHỈ ĐƯỢC LẤY THÔNG TIN khi BTC bấm KHÓA ĐĂNG KÝ bên trang dangky.html (để tránh sai lệch khi các đơn vị còn đang chỉnh sửa).</div>'
+              : '<div class="p-2.5 rounded-lg bg-emerald-950/70 border border-emerald-500/50 text-emerald-200 font-bold">✅ Đã khóa đăng ký! Sẵn sàng tổng hợp toàn bộ nội dung Đối kháng &amp; Quyền + ảnh VĐV vào Schema.</div>'
+            }
+          `;
+          execBtn.disabled = !isLocked || aths.length === 0;
+        } catch (err) {
+          box.innerHTML = `<div class="text-red-400 font-bold">❌ Không đọc được dữ liệu từ Cổng Đăng Ký: ${escapeHtml(err.message || err)}</div>`;
+        }
+      }
+
+      async function importLockedRegistrationIntoSchema(options = {}) {
+        if (currentRole !== 'admin') return false;
+        if (regAutoSyncBusy) return false;
+        regAutoSyncBusy = true;
+
+        const mode = options.mode || 'replace';
+        const autoDraw = options.autoDraw !== undefined ? !!options.autoDraw : true;
+        const thirdPlace = !!options.thirdPlace;
+        const silentGuard = !!options.isAuto;
+
+        try {
+          const regDb = getRegistrationDbInstance();
+          if (!regDb) return false;
+          const [cfgSnap, athSnap, avSnap] = await Promise.all([
+            regDb.ref('registration_v1/config').once('value'),
+            regDb.ref('registration_v1/athletes').once('value'),
+            regDb.ref('registration_v1/avatars').once('value')
+          ]);
+          const cfg = cfgSnap.val();
+          if (!cfg || !cfg.isLocked) {
+            if (!silentGuard) showToast('🔒 BTC chưa khóa đăng ký! Chỉ có thể đồng bộ khi đã khóa đăng ký.', 'error');
+            return false;
+          }
+
+          const aths = Object.values(athSnap.val() || {}).filter(Boolean);
+          const avMap = avSnap.val() || {};
+          if (!aths.length) {
+            if (!silentGuard) showToast('Cổng đăng ký chưa có VĐV nào để đồng bộ!', 'error');
+            return false;
+          }
+
+          const toUpVi = (v) => String(v == null ? '' : v).trim().toLocaleUpperCase('vi-VN');
+          const isFem = (g) => normalizeMatchKey(g || '') === 'nu';
+          const rawEvents = Array.isArray(cfg.events) ? cfg.events.filter(Boolean) : Object.values(cfg.events || {}).filter(Boolean);
+          const eventByTitle = {};
+          rawEvents.forEach(ev => {
+            if (ev && ev.title) eventByTitle[normalizeMatchKey(ev.title)] = ev;
+          });
+
+          const grouped = {};
+          const pushRow = (discipline, title, compType, ath) => {
+            const cleanTitle = toUpVi(title);
+            if (!cleanTitle) return;
+            const normTitle = normalizeMatchKey(cleanTitle);
+            const meta = eventByTitle[normTitle] || null;
+            const finalComp = (meta && meta.compType) ? meta.compType : compType;
+            const evGenderNorm = normalizeMatchKey(meta?.gender || '');
+            const isMixedEv = evGenderNorm.includes('honhop') || finalComp === 'team_mix' || (normTitle.includes('nam') && normTitle.includes('nu')) || normTitle.includes('mix');
+            const key = `${discipline}__${normTitle}`;
+            if (!grouped[key]) {
+              grouped[key] = {
+                discipline,
+                title: cleanTitle,
+                compType: finalComp,
+                isMixedEv,
+                court: (meta && meta.court) ? normalizeCourtText(meta.court) : (discipline === 'poomsae' ? 'Sân 3' : 'Sân 1'),
+                teamMaxWeight: meta?.teamMaxWeight ? Number(meta.teamMaxWeight) : null,
+                teamMaxWeightFemale: meta?.teamMaxWeightFemale ? Number(meta.teamMaxWeightFemale) : null,
+                teamMaxWeightMale: meta?.teamMaxWeightMale ? Number(meta.teamMaxWeightMale) : null,
+                pmMeta: discipline === 'poomsae' ? {
+                  stage1Format: (meta && meta.poomsaeStage1Format) ? meta.poomsaeStage1Format : 'cutoff',
+                  advanceCount: (meta && meta.poomsaeAdvanceCount) ? Number(meta.poomsaeAdvanceCount) : 8,
+                  stage2Format: (meta && meta.poomsaeStage2Format) ? meta.poomsaeStage2Format : 'elimination',
+                  poomsae1: (meta && meta.poomsae1) ? meta.poomsae1 : 'Taegeuk 4 (Sa-Jang)',
+                  poomsae2: (meta && meta.poomsae2) ? meta.poomsae2 : '',
+                  poomsaeCount: (meta && meta.poomsae2) ? 2 : 1
+                } : null,
+                rows: []
+              };
+            }
+            grouped[key].rows.push({
+              athId: ath.id,
+              unitKey: ath.unitKey || normalizeMatchKey(ath.unitName || ''),
+              name: toUpVi(ath.name || ''),
+              gender: isFem(ath.gender) ? 'NỮ' : 'NAM',
+              unit: toUpVi(ath.unitName || ''),
+              dob: toUpVi(ath.dob || ''),
+              memberId: toUpperViSafe(ath.memberId || ''),
+              belt: toUpVi(ath.belt || ''),
+              ageGroup: toUpVi(ath.ageGroup || ''),
+              weight1: ath.weight1 !== undefined ? ath.weight1 : '',
+              weight2: ath.weight2 !== undefined ? ath.weight2 : '',
+              weighInTeamCheck: Boolean(ath.weighInTeamCheck),
+              photoUrl: (ath.photoUrl || '').trim(),
+              hasAvatar: Boolean(ath.hasAvatar && avMap[ath.id])
+            });
+          };
+
+          function toUpperViSafe(v) { return toUpVi(v); }
+
+          aths.forEach(a => {
+            if (a.dkCategory) {
+              const dkMeta = eventByTitle[normalizeMatchKey(a.dkCategory)];
+              const dkComp = (dkMeta && dkMeta.compType) ? dkMeta.compType : detectCompTypeFromText('', a.dkCategory, 'sparring');
+              pushRow('sparring', a.dkCategory, dkComp, a);
+            }
+            if (a.dkTeamCategory) {
+              const dkTMeta = eventByTitle[normalizeMatchKey(a.dkTeamCategory)];
+              const dkTComp = (dkTMeta && dkTMeta.compType) ? dkTMeta.compType : detectCompTypeFromText('', a.dkTeamCategory, 'sparring');
+              pushRow('sparring', a.dkTeamCategory, dkTComp === 'single' ? 'team4' : dkTComp, a);
+            }
+            if (a.dkMixCategory) {
+              const dkMMeta = eventByTitle[normalizeMatchKey(a.dkMixCategory)];
+              const dkMComp = (dkMMeta && dkMMeta.compType) ? dkMMeta.compType : 'team_mix';
+              pushRow('sparring', a.dkMixCategory, dkMComp, a);
+            }
+            if (a.pmSingleCategory) pushRow('poomsae', a.pmSingleCategory, 'single', a);
+            if (a.pmPairCategory) pushRow('poomsae', a.pmPairCategory, 'team2', a);
+            if (a.pmTeamCategory) pushRow('poomsae', a.pmTeamCategory, 'team3', a);
+          });
+
+          const groupKeys = Object.keys(grouped);
+          if (!groupKeys.length) {
+            if (!silentGuard) showToast('Không có VĐV nào đăng ký nội dung hợp lệ!', 'error');
+            return false;
+          }
+
+          const avatarPromises = [];
+          const pushedAvKeys = new Set();
+          aths.forEach(a => {
+            if (a.hasAvatar && avMap[a.id]) {
+              const sharedKey = getSharedAthleteAvatarKey(toUpVi(a.memberId), toUpVi(a.name), toUpVi(a.dob));
+              if (sharedKey && !pushedAvKeys.has(sharedKey)) {
+                pushedAvKeys.add(sharedKey);
+                cacheAvatarSafely(sharedKey, avMap[a.id]);
+                avatarPromises.push(athleteAvatarsRef.child(sharedKey).set(avMap[a.id]).catch(() => {}));
+              }
+            }
+          });
+          if (avatarPromises.length) await Promise.all(avatarPromises);
+
+          const tName = toUpVi(cfg.tournamentName || '') || categories[0]?.tournamentName || 'GIẢI TAEKWONDO NỘI BỘ - CLB VĨ HỒ';
+
+          // Chế độ chỉ cập nhật thông tin VĐV & tên giải (giữ nguyên nhánh & kết quả đã đấu)
+          if (mode === 'update_info') {
+            const athByNormKey = {};
+            aths.forEach(a => {
+              const kId = normalizeMatchKey(a.memberId || '');
+              const kName = normalizeMatchKey(a.name || '');
+              if (kId) athByNormKey['id_' + kId] = a;
+              if (kName) athByNormKey['n_' + kName] = a;
+            });
+            categories.forEach(c => {
+              c.tournamentName = tName;
+              (c.participants || []).forEach(p => {
+                if ((c.compType || 'single') === 'single') {
+                  const found = (p.memberId && athByNormKey['id_' + normalizeMatchKey(p.memberId)]) ||
+                                (p.name && athByNormKey['n_' + normalizeMatchKey(p.name)]);
+                  if (found) {
+                    p.name = toUpVi(found.name);
+                    p.unit = toUpVi(found.unitName);
+                    p.dob = toUpVi(found.dob);
+                    p.memberId = toUpVi(found.memberId);
+                    p.belt = toUpVi(found.belt);
+                    p.ageGroup = toUpVi(found.ageGroup || p.ageGroup || '');
+                    if (found.weight1 !== undefined) p.weight1 = found.weight1;
+                    if (found.weight2 !== undefined) p.weight2 = found.weight2;
+                    p.weighInTeamCheck = Boolean(found.weighInTeamCheck);
+                    if (found.hasAvatar && avMap[found.id]) p.hasAvatar = true;
+                    if (found.photoUrl) p.photoUrl = found.photoUrl;
+                  } else if (p.name) {
+                    p.name = toUpVi(p.name);
+                    p.unit = toUpVi(p.unit);
+                    p.dob = toUpVi(p.dob);
+                    p.memberId = toUpVi(p.memberId);
+                    p.belt = toUpVi(p.belt);
+                  }
+                } else {
+                  (p.members || []).forEach(m => {
+                    const found = (m.memberId && athByNormKey['id_' + normalizeMatchKey(m.memberId)]) ||
+                                  (m.name && athByNormKey['n_' + normalizeMatchKey(m.name)]);
+                    if (found) {
+                      m.name = toUpVi(found.name);
+                      m.dob = toUpVi(found.dob);
+                      m.memberId = toUpVi(found.memberId);
+                      m.belt = toUpVi(found.belt);
+                      m.ageGroup = toUpVi(found.ageGroup || m.ageGroup || '');
+                      if (found.weight1 !== undefined) m.weight1 = found.weight1;
+                      if (found.weight2 !== undefined) m.weight2 = found.weight2;
+                      m.weighInTeamCheck = Boolean(found.weighInTeamCheck);
+                      if (found.hasAvatar && avMap[found.id]) m.hasAvatar = true;
+                      if (found.photoUrl) m.photoUrl = found.photoUrl;
+                      if (found.unitName) p.unit = toUpVi(found.unitName);
+                    } else if (m.name) {
+                      m.name = toUpVi(m.name);
+                    }
+                  });
+                  const joined = (p.members || []).map(m => m.name).filter(Boolean).join(' - ');
+                  if (joined) p.name = joined;
+                  if (p.unit) p.unit = toUpVi(p.unit);
+                }
+              });
+            });
+
+            const lockedStampInfo = Number(cfg.lockedAt || Date.now());
+            lastImportedRegLockedAt = lockedStampInfo;
+            try { localStorage.setItem(REG_LAST_LOCKED_STORAGE_KEY, String(lockedStampInfo)); } catch (e) {}
+            regSyncMetaRef.set({ lastLockedAt: lockedStampInfo, syncedAt: Date.now(), totalAthletes: aths.length, mode: 'update_info' }).catch(() => {});
+            saveAllCategoriesToFirebase();
+            syncTournamentNameToConnectedCourts(tName);
+            syncUIFromActiveCategory();
+            updateRegSyncButtonBadge(cfg);
+            showToast('✅ Đã cập nhật thông tin VĐV (IN HOA) & Tên giải mà vẫn giữ nguyên nhánh và kết quả đã đấu!');
+            return true;
+          }
+
+          if (mode === 'replace') {
+            categories = [];
+          }
+
+          let nextId = Math.max(...categories.map(c => c.id), 0) + 1;
+          let dkCatCount = 0, pmCatCount = 0, firstCatId = null;
+          let pairingIssueCount = 0;
+
+          groupKeys.forEach(gKey => {
+            const grp = grouped[gKey];
+            const isPm = grp.discipline === 'poomsae';
+            const compCfg = COMP_TYPE_CONFIG[grp.compType] || COMP_TYPE_CONFIG.single;
+            const builtParticipants = [];
+
+            if (grp.compType === 'single') {
+              grp.rows.forEach(r => {
+                builtParticipants.push({
+                  name: r.name,
+                  unit: r.unit,
+                  dob: r.dob,
+                  memberId: r.memberId,
+                  belt: r.belt,
+                  ageGroup: r.ageGroup || '',
+                  weight1: r.weight1 !== undefined ? r.weight1 : '',
+                  weight2: r.weight2 !== undefined ? r.weight2 : '',
+                  weighInTeamCheck: Boolean(r.weighInTeamCheck),
+                  photoUrl: r.photoUrl,
+                  hasAvatar: r.hasAvatar,
+                  seed: '',
+                  members: []
+                });
+              });
+            } else {
+              // Tự động gom các VĐV CÙNG ĐƠN VỊ trong nội dung này (không cần nhóm Đội 1 / Đội 2)
+              const unitBuckets = {};
+              grp.rows.forEach((r, idx) => {
+                const bk = r.unitKey || normalizeMatchKey(r.unit || ('team_' + idx));
+                if (!unitBuckets[bk]) unitBuckets[bk] = [];
+                unitBuckets[bk].push(r);
+              });
+
+              const pushTeamChunk = (chunk) => {
+                const membersArr = compCfg.slots.map((slotLbl, sIdx) => ({
+                  role: slotLbl,
+                  name: chunk[sIdx]?.name || '',
+                  dob: chunk[sIdx]?.dob || '',
+                  memberId: chunk[sIdx]?.memberId || '',
+                  belt: chunk[sIdx]?.belt || '',
+                  ageGroup: chunk[sIdx]?.ageGroup || '',
+                  weight1: chunk[sIdx]?.weight1 !== undefined ? chunk[sIdx].weight1 : '',
+                  weight2: chunk[sIdx]?.weight2 !== undefined ? chunk[sIdx].weight2 : '',
+                  weighInTeamCheck: Boolean(chunk[sIdx]?.weighInTeamCheck),
+                  photoUrl: chunk[sIdx]?.photoUrl || '',
+                  hasAvatar: Boolean(chunk[sIdx]?.hasAvatar)
+                }));
+                builtParticipants.push({
+                  name: membersArr.map(m => m.name).filter(Boolean).join(' - '),
+                  unit: chunk[0]?.unit || '',
+                  dob: '',
+                  memberId: '',
+                  belt: '',
+                  photoUrl: '',
+                  hasAvatar: false,
+                  seed: '',
+                  members: membersArr
+                });
+              };
+
+              Object.values(unitBuckets).forEach(arr => {
+                if (grp.compType === 'team2' && grp.isMixedEv) {
+                  // Đôi Nam-Nữ: tự động ghép 1 NAM + 1 NỮ cùng đơn vị
+                  const males = arr.filter(x => !isFem(x.gender));
+                  const females = arr.filter(x => isFem(x.gender));
+                  const pairCnt = Math.min(males.length, females.length);
+                  for (let i = 0; i < pairCnt; i++) {
+                    pushTeamChunk([males[i], females[i]]);
+                  }
+                  const leftovers = males.slice(pairCnt).concat(females.slice(pairCnt));
+                  if (leftovers.length > 0) {
+                    pairingIssueCount++;
+                    for (let j = 0; j < leftovers.length; j += 2) {
+                      pushTeamChunk(leftovers.slice(j, j + 2));
+                    }
+                  }
+                } else if (grp.compType === 'team_mix') {
+                  // Đồng đội Mix: tự động ghép 2 NỮ + 2 NAM cùng đơn vị
+                  const females = arr.filter(x => isFem(x.gender));
+                  const males = arr.filter(x => !isFem(x.gender));
+                  const teamCnt = Math.min(Math.floor(females.length / 2), Math.floor(males.length / 2));
+                  for (let i = 0; i < teamCnt; i++) {
+                    pushTeamChunk([females[i * 2], females[i * 2 + 1], males[i * 2], males[i * 2 + 1]]);
+                  }
+                  const leftovers = females.slice(teamCnt * 2).concat(males.slice(teamCnt * 2));
+                  if (leftovers.length > 0) {
+                    pairingIssueCount++;
+                    for (let j = 0; j < leftovers.length; j += 4) {
+                      pushTeamChunk(leftovers.slice(j, j + 4));
+                    }
+                  }
+                } else {
+                  if (arr.length % compCfg.count !== 0) pairingIssueCount++;
+                  for (let offset = 0; offset < arr.length; offset += compCfg.count) {
+                    pushTeamChunk(arr.slice(offset, offset + compCfg.count));
+                  }
+                }
+              });
+            }
+
+            const pmStage1Fmt = (isPm && grp.pmMeta) ? grp.pmMeta.stage1Format : 'elimination';
+            const isPmCutoff = isPm && pmStage1Fmt === 'cutoff';
+            const validSizes = [4, 8, 16, 32, 64, 128];
+            const targetSize = isPmCutoff
+              ? Math.max(2, builtParticipants.length)
+              : (validSizes.find(sz => sz >= builtParticipants.length) || 128);
+
+            let targetCat = categories.find(c =>
+              (c.discipline || 'sparring') === grp.discipline &&
+              (c.title || '').trim().toLowerCase() === grp.title.toLowerCase()
+            );
+
+            if (!targetCat) {
+              targetCat = createNewCategory(nextId++, grp.title, targetSize, grp.court, grp.compType, grp.discipline);
+              categories.push(targetCat);
+            } else {
+              targetCat.discipline = grp.discipline;
+              targetCat.size = targetSize;
+              targetCat.court = grp.court;
+              targetCat.compType = grp.compType;
+              targetCat.winners = {};
+              targetCat.matchScores = {};
+              targetCat.matchNumbers = {};
+            }
+
+            targetCat.tournamentName = tName;
+            targetCat.hasThirdPlaceMatch = thirdPlace;
+            if (grp.teamMaxWeight) targetCat.teamMaxWeight = grp.teamMaxWeight;
+            if (grp.teamMaxWeightFemale) targetCat.teamMaxWeightFemale = grp.teamMaxWeightFemale;
+            if (grp.teamMaxWeightMale) targetCat.teamMaxWeightMale = grp.teamMaxWeightMale;
+
+            if (isPm) {
+              pmCatCount++;
+              const pc = Object.assign(createDefaultPoomsaeConfig(), targetCat.poomsaeConfig || {});
+              pc.stage1Format = pmStage1Fmt;
+              pc.activeStage = 'stage1';
+              pc.stage2Enabled = false;
+              if (grp.pmMeta) {
+                pc.advanceCount = grp.pmMeta.advanceCount || 8;
+                pc.stage2Format = grp.pmMeta.stage2Format || 'elimination';
+                pc.poomsae1 = grp.pmMeta.poomsae1 || 'Taegeuk 4 (Sa-Jang)';
+                pc.poomsae2 = grp.pmMeta.poomsae2 || '';
+                pc.poomsaeCount = pc.poomsae2 ? 2 : 1;
+              }
+              targetCat.poomsaeConfig = pc;
+            } else {
+              dkCatCount++;
+            }
+
+            targetCat.participants = Array.from({ length: targetSize }, (_, i) => {
+              const item = builtParticipants[i];
+              if (!item) return createEmptyParticipant(i, grp.compType);
+              return { ...item, id: i };
+            });
+
+            if (isPmCutoff) {
+              targetCat.isBracketVisible = true;
+              if (autoDraw) {
+                const activeP = targetCat.participants.filter(isRealDrawParticipant);
+                const orders = Array.from({ length: activeP.length }, (_, i) => i + 1);
+                shuffleArrayInPlace(orders);
+                activeP.forEach((p, idx) => { p.seed = orders[idx]; });
+              }
+            } else if (autoDraw && builtParticipants.length >= 2) {
+              randomizeCategorySeeds(targetCat);
+            } else {
+              targetCat.isBracketVisible = builtParticipants.length >= 2;
+            }
+
+            if (!firstCatId) firstCatId = targetCat.id;
+          });
+
+          if (firstCatId) activeCategoryId = firstCatId;
+          isSummaryView = false;
+
+          const lockedStamp = Number(cfg.lockedAt || Date.now());
+          lastImportedRegLockedAt = lockedStamp;
+          try { localStorage.setItem(REG_LAST_LOCKED_STORAGE_KEY, String(lockedStamp)); } catch (e) {}
+          regSyncMetaRef.set({ lastLockedAt: lockedStamp, syncedAt: Date.now(), totalAthletes: aths.length, totalCategories: groupKeys.length }).catch(() => {});
+
+          saveAllCategoriesToFirebase();
+          syncTournamentNameToConnectedCourts(tName);
+          syncUIFromActiveCategory();
+          updateRegSyncButtonBadge(cfg);
+
+          showToast(`✅ Đã đồng bộ từ Cổng Đăng Ký: ${aths.length} VĐV (IN HOA) → ${dkCatCount} nội dung Đối kháng & ${pmCatCount} nội dung Quyền!${pairingIssueCount ? ' (⚠️ Có ' + pairingIssueCount + ' nhóm Đôi/Đồng đội lệch số lượng/giới tính — vui lòng kiểm tra lại!)' : ''}`);
+          return true;
+        } catch (err) {
+          console.error('Lỗi đồng bộ đăng ký:', err);
+          if (!silentGuard) showToast('Có lỗi khi lấy dữ liệu từ Cổng Đăng Ký!', 'error');
+          return false;
+        } finally {
+          regAutoSyncBusy = false;
+        }
+      }
+
+      function checkRegAutoSyncNow(cfg) {
+        updateRegSyncButtonBadge(cfg);
+        if (currentRole !== 'admin' || !cfg || !cfg.isLocked) return;
+        const lockedAt = Number(cfg.lockedAt || 0);
+        if (lockedAt > 0 && lockedAt > lastImportedRegLockedAt) {
+          if (!schemaHasActiveCompetitionResults()) {
+            importLockedRegistrationIntoSchema({ mode: 'replace', autoDraw: true, thirdPlace: false, isAuto: true });
+          } else {
+            showToast('🔒 Cổng đăng ký có bản chốt mới! Bấm "🔒 Đã Khóa ĐK" để đồng bộ vào Schema.');
+          }
+        }
+      }
+
+      function attachRegistrationPortalAutoSync() {
+        if (regPortalListenerAttached) return;
+        const regDb = getRegistrationDbInstance();
+        if (!regDb) return;
+        regPortalListenerAttached = true;
+
+        regSyncMetaRef.once('value').then(mSnap => {
+          const remoteTs = Number(mSnap.val()?.lastLockedAt || 0);
+          if (remoteTs > lastImportedRegLockedAt) {
+            lastImportedRegLockedAt = remoteTs;
+            try { localStorage.setItem(REG_LAST_LOCKED_STORAGE_KEY, String(remoteTs)); } catch (e) {}
+          }
+        }).catch(() => {}).finally(() => {
+          const refreshSchemaWeighInDisplay = () => {
+            renderSchemaWeighInWarningBar();
+            const activeEl = document.activeElement;
+            const editingSidebar = activeEl && participantsList && participantsList.contains(activeEl);
+            if (!editingSidebar) renderParticipantsList();
+            const activeCat = getActiveCategory();
+            if (activeCat && (activeCat.discipline || 'sparring') === 'sparring' && activeCat.isBracketVisible && !isSummaryView) {
+              renderBracket();
+            }
+          };
+
+          regDb.ref('registration_v1/config').on('value', (snap) => {
+            latestRegConfigCache = snap.val();
+            liveRegToleranceByAge = (latestRegConfigCache && latestRegConfigCache.weightToleranceByAge) || {};
+            checkRegAutoSyncNow(latestRegConfigCache);
+            refreshSchemaWeighInDisplay();
+          });
+          regDb.ref('registration_v1/athletes').on('value', (snap) => {
+            liveRegAthletesMap = snap.val() || {};
+            refreshSchemaWeighInDisplay();
+          });
+        });
+      }
+
+      const _origApplyRoleForRegSync = applyRolePermissionsUI;
+      applyRolePermissionsUI = function() {
+        _origApplyRoleForRegSync();
+        checkRegAutoSyncNow(latestRegConfigCache);
+      };
+
+      const openRegSyncModalBtn = document.getElementById('openRegSyncModalBtn');
+      const closeRegSyncModalBtn = document.getElementById('closeRegSyncModalBtn');
+      const regSyncModal = document.getElementById('regSyncModal');
+      const execRegSyncNowBtn = document.getElementById('execRegSyncNowBtn');
+
+      if (openRegSyncModalBtn && regSyncModal) {
+        openRegSyncModalBtn.addEventListener('click', () => {
+          regSyncModal.classList.remove('hidden');
+          renderRegSyncModalStatus();
+        });
+      }
+      if (closeRegSyncModalBtn && regSyncModal) {
+        closeRegSyncModalBtn.addEventListener('click', () => regSyncModal.classList.add('hidden'));
+      }
+      if (regSyncModal) {
+        regSyncModal.addEventListener('click', (e) => {
+          if (e.target === regSyncModal) regSyncModal.classList.add('hidden');
+        });
+      }
+      if (execRegSyncNowBtn) {
+        execRegSyncNowBtn.addEventListener('click', async () => {
+          const mode = document.querySelector('input[name="regSyncModeRadio"]:checked')?.value || 'replace';
+          const autoDraw = Boolean(document.getElementById('regSyncAutoDrawChk')?.checked);
+          const thirdPlace = Boolean(document.getElementById('regSyncThirdPlaceChk')?.checked);
+          if (mode === 'replace' && schemaHasActiveCompetitionResults()) {
+            if (!confirm('Schema hiện đang có kết quả thi đấu. Bạn có chắc chắn muốn thay mới toàn bộ bằng bản chốt từ Cổng Đăng Ký không?')) return;
+          }
+          execRegSyncNowBtn.disabled = true;
+          const ok = await importLockedRegistrationIntoSchema({ mode, autoDraw, thirdPlace, isAuto: false });
+          execRegSyncNowBtn.disabled = false;
+          if (ok && regSyncModal) regSyncModal.classList.add('hidden');
+        });
+      }
+
+      attachRegistrationPortalAutoSync();
 
       // Đồng bộ giao diện ngay lần đầu nạp module
       syncUIFromActiveCategory();
